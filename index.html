@@ -191,7 +191,7 @@ svg.i { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2;
 /* ---------- painel de edição ---------- */
 .sheet { position:absolute; top:12px; right:12px; z-index:20; width:min(400px, calc(100% - 24px)); max-height:calc(100% - 24px);
   overflow:auto; background:var(--surface); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow);
-  padding:14px 16px 16px; display:flex; flex-direction:column; gap:12px; }
+  padding:14px 16px 16px; display:flex; flex-direction:column; gap:10px; }
 .sh-head { display:flex; align-items:flex-start; gap:10px; }
 .sh-head > div { flex:1; min-width:0; }
 .sh-title { font-size:17px; font-weight:700; }
@@ -259,6 +259,125 @@ label.row input[type="checkbox"] { flex:none; margin:2px 0 0; width:18px; height
 .wlist button b { min-width:34px; }
 .wlist button .ok { color:var(--green); font-weight:700; }
 .wlist button span.grow { color:var(--muted); font-size:12.5px; }
+/* cartões: cabeçalho e rodapé (Cancelar / Confirmar) sempre visíveis, mesmo rolando */
+.sh-head { position:sticky; top:-14px; margin:-14px -16px 0; padding:14px 16px 6px; background:var(--surface); z-index:3; border-radius:18px 18px 0 0; }
+.sh-foot { position:sticky; bottom:-16px; margin:auto -16px -16px; padding:10px 16px 14px; background:var(--surface); border-top:1px solid var(--line);
+  display:flex; gap:8px; z-index:3; border-radius:0 0 18px 18px; }
+.sh-foot .btn { flex:1; height:48px; font-size:15px; }
+.sh-foot .btn.sh-del { flex:none; width:52px; padding:0; }
+/* abas com ícone dentro do cartão */
+/* barra de medida enquanto desenha paredes: digita a medida da trena e ajusta o último trecho sem trocar de ferramenta */
+.qmbar { position:absolute; left:12px; right:72px; bottom:12px; z-index:21; max-width:860px; display:flex; gap:10px; align-items:stretch;
+  background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:10px; }
+.stage.qm .bl { bottom:140px; }
+body.qmon .toast { bottom:calc(150px + env(safe-area-inset-bottom, 0px)); }
+.qm-v { display:flex; flex-direction:column; justify-content:center; gap:1px; min-width:150px; padding:6px 12px; border:2px solid var(--blue); background:var(--blue-tint); border-radius:12px; }
+.qm-v span { font-size:11.5px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+.qm-v b { font-family:var(--mono); font-size:28px; font-weight:500; line-height:1.15; font-variant-numeric:tabular-nums; }
+.qm-v em { font-style:normal; font-size:12.5px; color:var(--blue); }
+.qm-keys { display:grid; grid-template-columns:repeat(6, 1fr); gap:5px; flex:1; min-width:250px; }
+.qm-keys button { height:44px; border-radius:10px; border:1px solid var(--line); background:var(--soft); color:var(--fg); font-family:var(--mono); font-size:18px; }
+.qm-keys button:active { background:var(--blue-bg); }
+.qm-ab { display:flex; flex-direction:column; gap:5px; width:104px; }
+.qm-ab button { flex:1; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--fg); font-size:14px; }
+.qm-ab button.on { border:2px solid var(--blue); background:var(--blue-bg); color:var(--blue); font-weight:600; }
+.qm-go { width:122px; border:none; border-radius:12px; background:var(--blue); color:var(--on-blue); font-size:16px; font-weight:600; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
+.qm-go span { font-size:11.5px; font-weight:400; }
+.qm-go:disabled { opacity:.45; }
+.qm-all { border:none; background:none; color:var(--blue); font-size:12.5px; text-align:left; padding:4px 0 0; text-decoration:underline; }
+@media (max-width: 719px) {
+  .qmbar { right:12px; flex-wrap:wrap; gap:6px; padding:8px; }
+  .qm-v { min-width:0; flex:1; }
+  .qm-keys { order:3; flex:1 1 100%; min-width:0; }
+  .qm-keys button { height:38px; }
+  .qm-ab { width:82px; } .qm-go { width:96px; }
+  .stage.qm .bl { bottom:200px; }
+}
+/* medir em sequência: barra de andamento com as paredes numeradas */
+.prog { display:flex; gap:4px; flex-wrap:wrap; }
+.prog button { min-width:40px; height:36px; padding:0 6px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--fg); font-size:13px; font-family:var(--mono); }
+.prog button.ok { color:var(--green); border-color:var(--green); }
+.prog button.on { border:2px solid var(--blue); background:var(--blue-bg); color:var(--blue); font-weight:600; }
+.btn.okbig { height:52px; border:2px solid var(--green); color:var(--green); background:var(--green-bg); font-size:15px; font-weight:600; }
+.tabs { display:grid; grid-template-columns:repeat(var(--n), 1fr); gap:4px; border-bottom:1px solid var(--line); padding-bottom:8px; }
+.tabs button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:54px; border:none; border-radius:12px;
+  background:none; color:var(--muted); font-size:12.5px; }
+.tabs button .i { width:24px; height:24px; }
+.tabs button.on { background:var(--blue-bg); color:var(--blue); font-weight:600; }
+.tabp { display:flex; flex-direction:column; gap:10px; }
+.tabp[hidden] { display:none; }
+/* linha de campo com ícone à esquerda (largura, altura, peitoril…) */
+.fr { display:grid; grid-template-columns:26px minmax(0, 1fr); gap:8px; align-items:start; }
+.fr > .i { color:var(--muted); margin-top:20px; width:22px; height:22px; }
+.fr .field { gap:5px; }
+.tgrid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.tgrid button { display:flex; align-items:center; gap:8px; min-height:52px; padding:6px 10px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--fg); text-align:left; font-size:13.5px; }
+.tgrid button svg { width:28px; height:28px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.tgrid button.on { border:2px solid var(--blue); background:var(--blue-bg); color:var(--blue); font-weight:600; }
+.bigact { display:flex; flex-direction:column; gap:8px; }
+.bigact .btn { height:56px; justify-content:flex-start; padding:0 16px; border-radius:14px; font-size:15px; }
+.sh-kb { width:40px; height:40px; border-radius:20px; border:1px solid var(--line); background:var(--surface); color:var(--muted); display:flex; align-items:center; justify-content:center; flex:none; }
+.num.big { width:100%; min-width:0; height:56px; font-size:28px; text-align:left; }
+.nowrap { flex-wrap:nowrap; }
+.steps { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; }
+.steps button { height:44px; border-radius:12px; border:1px solid var(--line); background:var(--surface); color:var(--fg); font-family:var(--mono); font-size:15px; }
+.steps button:active { background:var(--blue-bg); }
+/* qual ponta anda (A ou B): botões com o desenho da ponta que se move */
+.ab { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.ab button { height:56px; border-radius:14px; border:1px solid var(--line); background:var(--surface); color:var(--fg); display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:3px; font-size:14px; }
+.ab button.on { border:2px solid var(--blue); background:var(--blue-bg); color:var(--blue); font-weight:600; }
+.ab svg { width:70px; height:14px; }
+/* seções que abrem e fecham (cartão do ambiente), com resumo à direita */
+.acc-h { display:flex; width:100%; align-items:center; gap:10px; min-height:52px; padding:7px 12px; border:1px solid var(--line); border-radius:12px;
+  background:var(--surface); color:var(--fg); text-align:left; }
+.acc-h > div { flex:1; min-width:0; }
+.acc-h b { display:block; font-size:14.5px; font-weight:600; }
+.acc-h span { display:block; font-size:12.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.acc-h .i { transition:transform .15s; flex:none; }
+.acc-h[aria-expanded="true"] { border-color:var(--blue); }
+.acc-h[aria-expanded="true"] .i { transform:rotate(180deg); }
+.acc-b { display:flex; flex-direction:column; gap:8px; padding:2px 2px 4px; }
+.more-tg { display:flex; align-items:center; gap:8px; }
+.more-tg span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:left; }
+.wgrid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.wgrid button { display:flex; align-items:center; gap:6px; min-height:44px; padding:6px 10px; border:1px solid var(--line); border-radius:10px; background:var(--soft); color:var(--fg); font-size:13.5px; text-align:left; }
+.wgrid button .ok { color:var(--green); font-weight:700; }
+.wgrid button span { margin-left:auto; color:var(--muted); font-family:var(--mono); font-size:12.5px; }
+/* balões de nome: nome + complemento, sem teclado */
+.chips.tight { gap:5px; }
+.chips.tight .chip { height:36px; padding:0 11px; }
+.chip.kb { display:inline-flex; align-items:center; gap:4px; color:var(--muted); }
+/* complemento do nome (número e qualificador) com fundo diferente, para separar do nome sem ocupar outra linha */
+#rCompl .chip { background:var(--soft); }
+#rCompl .chip.on { background:var(--blue-bg); }
+#rCompl .chip.n1 { width:36px; padding:0; border-radius:18px; }
+.chip.more { color:var(--blue); }
+/* acabamentos: abas Piso / Parede / Teto e faixas com o desenho da parede */
+.elev { display:grid; grid-template-columns:80px minmax(0, 1fr); gap:10px; }
+.wallbar { display:flex; flex-direction:column-reverse; border:2px solid var(--fg); border-radius:6px; overflow:hidden; height:140px; }
+.chips.sm .chip, .sm-chips .chip { padding:0 9px; }
+.sm-chips .chips { gap:5px; }
+.wallbar button { border:none; background:var(--soft); color:var(--muted); font-size:11.5px; line-height:1.25; padding:2px; min-height:30px; }
+.wallbar button + button { border-bottom:1.5px dashed var(--muted); }
+.wallbar button.on { background:var(--blue-bg); color:var(--blue); font-weight:600; }
+.blist { display:flex; flex-direction:column; gap:6px; }
+.blist .bi { display:flex; align-items:center; gap:8px; min-height:46px; padding:5px 6px 5px 10px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--fg); text-align:left; font-size:13.5px; }
+.blist .bi.on { border:2px solid var(--blue); background:var(--blue-bg); color:var(--blue); }
+.blist .bi div { flex:1; min-width:0; }
+.blist .bi em { display:block; font-style:normal; font-size:12px; color:var(--muted); }
+.ftiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(70px, 1fr)); gap:6px; }
+.ftiles button { min-height:50px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--fg); font-size:14px; font-weight:600; padding:4px; }
+.ftiles button em { display:block; font-style:normal; font-weight:400; font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ftiles button.on { border:2px solid var(--blue); background:var(--blue-bg); color:var(--blue); }
+/* lista de opções da ferramenta: barra de rolagem visível e aviso de que há mais abaixo */
+.picker::-webkit-scrollbar { width:6px; }
+.picker::-webkit-scrollbar-thumb { background:var(--muted); border-radius:3px; }
+.picker::-webkit-scrollbar-track { background:var(--soft); border-radius:3px; margin:12px 0; }
+.pk-title small { font-weight:500; letter-spacing:0; text-transform:none; margin-left:6px; }
+.pk-more { position:sticky; bottom:2px; align-self:center; margin-top:-38px; display:inline-flex; align-items:center; gap:4px; height:34px; padding:0 14px;
+  border-radius:17px; background:var(--fg); color:var(--surface); font-size:13px; font-weight:500; box-shadow:var(--shadow); pointer-events:none; }
+.pk-more[hidden] { display:none; }
 /* tabela de quantitativos */
 .qt { width:100%; border-collapse:collapse; font-size:14px; }
 .qt td { padding:7px 4px; border-bottom:1px solid var(--line); vertical-align:top; }
@@ -522,6 +641,7 @@ details.old summary { cursor:pointer; font-size:14px; font-weight:600; padding:4
         <button id="zFit" aria-label="Enquadrar desenho"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       </div>
       <div class="hbar" id="hbar" hidden></div>
+      <div class="qmbar" id="qmbar" hidden></div>
       <div class="picker" id="picker" hidden></div>
       <section class="sheet" id="sheet" hidden></section>
       <aside class="drawer" id="drawer" hidden></aside>
@@ -562,8 +682,18 @@ details.old summary { cursor:pointer; font-size:14px; font-weight:600; padding:4
 'use strict';
 const GRID = 0.5, TH = 0.15, ZMIN = 12, ZMAX = 400, KEY = 'croqui-beta-v1';
 // versão do app (a mesma do sw.js) e o que mudou em cada uma: aparece em Configurações → Versão do app
-const APP_VER = '0.9.1';
+const APP_VER = '0.10.0';
 const CHANGES = [
+  { v: '0.10.0', d: '04/12/2026', itens: [
+    'Cartões com Cancelar e Confirmar sempre visíveis embaixo; Cancelar desfaz o que foi mudado no cartão.',
+    'Parede: medida grande, botões −10/−5/+5/+10 cm, "Anda A / Anda B" com desenho e escolha da ponta tocando nela no desenho; tracejado mostra o resultado antes de ajustar.',
+    'Nome do ambiente montado com balões (nome + número/complemento), sem teclado; o próximo número livre vem marcado. Seções de paredes, acabamentos e fotos abrem e fecham.',
+    'Acabamentos em abas Piso / Parede / Teto; parede em "Toda a altura", "Até 1,50 m" ou "Personalizar", com desenho das faixas.',
+    'Listas de ferramentas mostram quantas opções têm e avisam quando há mais abaixo.',
+    'Teclado do app sem vírgula: 3-2-5 vira 3,25 m; tecla 00 para metros inteiros.',
+    'Portas, janelas, pilares e escadas em abas com ícones (Medidas, Tipo, Abertura, Posição…).',
+    'Barra de medida enquanto desenha paredes: digite a medida da trena e ajuste o último trecho sem trocar de ferramenta. Medir paredes em sequência com as paredes numeradas no desenho.'
+  ] },
   { v: '0.9.1', d: '03/11/2026', itens: [
     'Terreno em Ambiente → Terreno: modelos prontos ou contorno desenhado como as paredes, com a medida de cada lado; cada lado guarda muro (tipo, altura), frente e o que há do outro lado. Depois de definido fica travado (Editar, Ajustar ou Remover).',
     'Portões e portas nos muros do terreno.',
@@ -799,7 +929,6 @@ const floorIcon = fl => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">$
 const roofFloor = () => !!doc && doc.cur > 0 && !['subsolo', 'fundacao'].includes(floorType(F()));
 const catOf = r => CATS[r.cat] || CATS.interno;
 const hasPD = r => !r.cat || r.cat === 'interno' || r.cat === 'varanda';
-const isRoomLike = r => hasPD(r);
 
 const FIN = {
   piso: ['Cerâmica', 'Porcelanato', 'Laminado', 'Vinílico', 'Madeira (taco/assoalho)', 'Cimentado', 'Granito/mármore', 'Carpete', 'Pedra', 'Contrapiso'],
@@ -2054,15 +2183,43 @@ function drawHid(c, f, X, Y, z, fs, P, M, isSel) {
 function drawOverlay(c) {
   const f = F(), z = cam.z, X = x => x * z + cam.ox, Y = y => y * z + cam.oy, P = PAL;
   const dot = (p, r, fill, stroke, w = 2) => { c.beginPath(); c.arc(X(p.x), Y(p.y), r, 0, Math.PI * 2); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.lineWidth = w; c.strokeStyle = stroke; c.stroke(); } };
+  // pontas A/B: com a escolha de qual anda, ficam maiores (dá para tocar) e dizem "anda" / "fica"
   const ends = (g, moving) => [['A', g.A, 'a'], ['B', g.B, 'b']].forEach(([lb, p, k]) => {
-    const on = moving === k;
-    dot(p, 13, on ? P.sel : P.paper, P.sel, 2);
-    text(c, lb, X(p.x), Y(p.y) + 0.5, { font: `700 12px ${FONT}`, color: on ? P.paper : P.sel });
+    const on = moving === k, big = !!moving;
+    dot(p, big ? 17 : 13, on ? P.sel : P.paper, P.sel, big ? 2.5 : 2);
+    text(c, lb, X(p.x), Y(p.y) + 0.5, { font: `700 ${big ? 14 : 12}px ${FONT}`, color: on ? P.paper : P.sel });
+    if (big) {
+      const o = g.ux != null ? (k === 'a' ? -1 : 1) : 0, tx = X(p.x) + (g.ux || 0) * o * 34, ty = Y(p.y) + (g.uy || 0) * o * 34 + (o ? 0 : -30);
+      text(c, on ? 'anda' : 'fica', tx, ty, { font: `600 12px ${FONT}`, color: P.sel, halo: P.paper, haloW: 3 });
+    }
   });
   if (tool === 'editar' || tool === 'parede') for (const id in f.v) dot(f.v[id], 3.5, P.paper, P.wall, 1.5);
 
   // pontas A/B da parede em edição — e da parede onde está a porta/janela em edição
-  if (S && S.kind === 'wall') { const w = f.walls.find(x => x.id === S.id); if (w) ends(wallGeom(f, w), S.moveEnd); }
+  // prévia tracejada da medida digitada (cartão da parede ou barra de medida), antes de ajustar
+  const lenPrev = (w, v, moveEnd) => {
+      const g = wallGeom(f, w); ends(g, moveEnd);
+      if (!w.s && Number.isFinite(v) && v >= 0.1 && Math.abs(v - g.L) > 0.004) {
+        // linha de cota ao lado da parede (fica visível também quando a parede encurta) e a nova posição da ponta
+        const fix = moveEnd === 'b' ? g.A : g.B, sg = moveEnd === 'b' ? 1 : -1, nw = { x: fix.x + g.ux * sg * v, y: fix.y + g.uy * sg * v };
+        const ox = -g.uy * 24, oy = g.ux * 24;
+        c.save(); c.setLineDash([8, 6]); c.lineWidth = 2.5; c.strokeStyle = P.sel;
+        c.beginPath(); c.moveTo(X(fix.x) + ox, Y(fix.y) + oy); c.lineTo(X(nw.x) + ox, Y(nw.y) + oy); c.stroke();
+        c.setLineDash([]); c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(nw.x), Y(nw.y)); c.lineTo(X(nw.x) + ox * 1.3, Y(nw.y) + oy * 1.3); c.stroke(); c.restore();
+        dot(nw, 8, P.paper, P.sel, 3);
+        text(c, `${fmt(v)} m`, (X(fix.x) + X(nw.x)) / 2 + ox * 1.6, (Y(fix.y) + Y(nw.y)) / 2 + oy * 1.6, { font: `700 13px ${MONO}`, color: P.sel, halo: P.paper, haloW: 4 });
+      }
+  };
+  if (S && S.kind === 'wall') { const w = f.walls.find(x => x.id === S.id); if (w) lenPrev(w, S.lenEdited && S.fields.len ? parseNum(S.fields.len.value) : NaN, S.moveEnd); }
+  else { const w = qmWall(); if (w && !S) lenPrev(w, qm.val ? parseNum(qm.val) : NaN, qm.moveEnd); }
+  // medir em sequência: número de cada parede ao lado dela (verde = conferida, azul = a atual)
+  if (wallNav && S && S.check) wallNav.ids.forEach((id, j) => {
+    const w = f.walls.find(x => x.id === id); if (!w) return;
+    const g = wallGeom(f, w), cur = j === wallNav.i, ok = wallOk(f, w), r = cur ? 14 : 12;
+    const sx = (X(g.A.x) + X(g.B.x)) / 2 - g.uy * 22, sy = (Y(g.A.y) + Y(g.B.y)) / 2 + g.ux * 22, col = cur ? P.sel : ok ? '#2f9e5b' : P.wall;
+    c.beginPath(); c.arc(sx, sy, r, 0, Math.PI * 2); c.fillStyle = cur ? P.sel : P.paper; c.fill(); c.lineWidth = 2.5; c.strokeStyle = col; c.stroke();
+    text(c, String(j + 1), sx, sy + 0.5, { font: `700 ${cur ? 13 : 12}px ${FONT}`, color: cur ? P.paper : col });
+  });
   const opId = S && S.kind === 'op' ? S.id : (G && G.type === 'dragOp' && G.moved ? G.id : null);
   if (opId) { const o = f.ops.find(x => x.id === opId), g = o && opGeom(f, o); if (g) ends(g.g, null); }
 
@@ -2269,6 +2426,8 @@ cv.addEventListener('pointerdown', e => {
   }
   if (ptrs.size > 2) return;
   if (e.button === 1 || e.button === 2) { G = { type: 'pan', p0: p, ox0: cam.ox, oy0: cam.oy }; return; }
+  // cartão de parede aberto: tocar na ponta A ou B escolhe qual anda (arrastar continua movendo o canto)
+  const ek = abEndAt(p); if (ek) { G = { type: 'pickEnd', k: ek, p0: p, ox0: cam.ox, oy0: cam.oy }; return; }
   if (isDraw()) {
     hover = pend ? toWorld(p) : snap(p, { from: lastPt() });
     G = { type: 'draw', p0: p, start: lastPt() ? null : hover, moved: false }; render(); return;
@@ -2321,6 +2480,13 @@ cv.addEventListener('pointermove', e => {
       cam.z = z; cam.ox = m.x - wx * z; cam.oy = m.y - wy * z; render(); break;
     }
     case 'pan': cam.ox = G.ox0 + p.x - G.p0.x; cam.oy = G.oy0 + p.y - G.p0.y; render(); break;
+    case 'pickEnd':
+      if (moved > 8) {
+        const w = S && S.kind === 'wall' && tool === 'editar' ? F().walls.find(x => x.id === S.id) : null;
+        if (w) { G = { type: 'dragVert', id: G.k === 'a' ? w.a : w.b, p0: G.p0, moved: false }; }
+        else { G = { type: 'pan', p0: G.p0, ox0: G.ox0, oy0: G.oy0 }; cam.ox = G.ox0 + p.x - G.p0.x; cam.oy = G.oy0 + p.y - G.p0.y; render(); }
+      }
+      break;
     case 'tap':
       if (moved > 8) { G = { type: 'pan', p0: G.p0, ox0: G.ox0, oy0: G.oy0 }; cam.ox = G.ox0 + p.x - G.p0.x; cam.oy = G.oy0 + p.y - G.p0.y; render(); }
       break;
@@ -2376,6 +2542,7 @@ function pointerEnd(e) {
   if (e.type === 'pointercancel') { hover = null; render(); return; }
   const p = loc(e);
   if (g.type === 'draw') drawUp(p, g);
+  else if (g.type === 'pickEnd') setMoveEnd(g.k);
   else if (g.type === 'tap') onTap(g.p0, g.hit);
   else if (g.type === 'dragVert') { if (g.moved) save(); else onTap(g.p0, hitTest(g.p0, { noVertex: true })); }
   else if (g.type === 'dragOp') { if (g.moved) save(); openOpSheet(g.id); }
@@ -2505,8 +2672,11 @@ function placeSeg(t, s) {
   }
   if (tool === 'parede') {
     commit(); if (s) addArcWall(last, t, s); else addWall(last, t); doc.example = false; save();
-    if (closes) { const pts = d.pts; chain = null; onLoopClosed(pts); return; }
+    if (closes) { qm = null; const pts = d.pts; chain = null; onLoopClosed(pts); return; }
     d.pts.push(pt(t));
+    // barra de medida: o trecho recém-desenhado fica pronto para receber a medida da trena
+    const f = F(), va = findVertex(f, last), vb = findVertex(f, t), nw = !s && f.walls.find(x => x.a === va && x.b === vb);
+    qm = nw ? { w: nw.id, moveEnd: 'b', val: '', fresh: true } : null;
   } else {
     d.bul[d.pts.length - 1] = s;
     if (closes) { finishAmb(); return; }
@@ -2652,7 +2822,18 @@ function newPc(f, at) { const r = roomAt(f, at); return { k: 'pc', nome: r && r.
 
 /* ================= painéis de edição ================= */
 const sheetEl = $('#sheet');
-const keypad = () => `<div class="keys">${['7', '8', '9', 'back', '4', '5', '6', ',', '1', '2', '3', '0']
+// teclado do app: em metros os números entram da direita para a esquerda com duas casas (3-2-5 = 3,25), sem vírgula;
+// a tecla 00 completa os metros inteiros (4-00 = 4,00). Campos em cm (sem vírgula no valor) recebem números inteiros.
+function keyInput(cur, k, fresh, int) {
+  cur = String(cur || '');
+  // centímetros, graus: número inteiro; a primeira tecla substitui o valor mostrado
+  if (int) return k === 'back' ? cur.slice(0, -1) : ((fresh ? '' : cur) + k).replace(/^0+(?=\d)/, '').slice(0, 4);
+  // metros: dígitos entram pela direita, sempre com duas casas decimais
+  let d = cur.replace(/\D/g, '');
+  d = k === 'back' ? d.slice(0, -1) : ((fresh ? '' : d) + k).replace(/^0+/, '').slice(0, 6);
+  const n = parseInt(d || '0', 10); return `${Math.floor(n / 100)},${String(n % 100).padStart(2, '0')}`;
+}
+const keypad = () => `<div class="keys">${['7', '8', '9', 'back', '4', '5', '6', '00', '1', '2', '3', '0']
   .map(k => `<button data-key="${k}" aria-label="${k === 'back' ? 'Apagar' : k}">${k === 'back' ? '⌫' : k}</button>`).join('')}</div>`;
 const xBtn = `<button class="x" data-close aria-label="Fechar"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
 const chipsSet = (field, vals, dec = 2) => `<div class="chips">${vals.map(v => `<button class="chip" data-act="set" data-field="${field}" data-val="${v}" data-dec="${dec}">${fmt(v, dec)}</button>`).join('')}</div>`;
@@ -2674,7 +2855,12 @@ function decorate(root) {
 }
 function openSheet(spec) {
   S = Object.assign({ committed: false, fresh: true, fields: {}, on: {} }, spec);
-  sheetEl.innerHTML = `<div class="sh-head"><div><div class="sh-title">${esc(S.title)}</div><div class="sh-sub" id="shSub">${esc(S.sub || '')}</div></div>${xBtn}</div>${S.body}`;
+  // abas com ícone (Medidas, Tipo, Abertura…): cada parte do cartão aparece sozinha, sem rolar
+  if (S.tabs) S.tab = S.tabs.some(t => t.k === S.tab) ? S.tab : S.tabs.some(t => t.k === TAB_MEM[S.kind]) ? TAB_MEM[S.kind] : S.tabs[0].k;
+  const tabs = S.tabs ? `<div class="tabs" style="--n:${S.tabs.length}">${S.tabs.map(t => `<button data-act="stab" data-v="${t.k}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${TAB_IC[t.ic || t.k]}</svg>${t.n}</button>`).join('')}</div>` : '';
+  sheetEl.innerHTML = `<div class="sh-head"><div><div class="sh-title">${esc(S.title)}</div><div class="sh-sub" id="shSub">${esc(S.sub || '')}</div></div>${S.headExtra || ''}${xBtn}</div>${tabs}${S.body}` +
+    (S.foot ? `<div class="sh-foot">${S.foot}</div>` : '');
+  if (S.tabs) showTab(S.tab, true);
   decorate(sheetEl);
   sheetEl.hidden = false; sheetEl.scrollTop = 0; sheetEl.classList.toggle('dock', !!S.dock);
   syncFields(); render(); updateUI();
@@ -2688,6 +2874,63 @@ function revealWall(g) {
   render();
 }
 function closeSheet() { stopCompass(); wallNav = null; sheetEl.hidden = true; S = null; sel = null; render(); updateUI(); }
+// abas dos cartões: a última aba usada em cada tipo de cartão volta aberta na próxima vez
+const TAB_MEM = {};
+const TAB_IC = {
+  med: '<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',
+  tipo: '<path d="M5 21V3h11v18M3 21h18"/><path d="M13 12h.01" stroke-width="3"/>',
+  abert: '<path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/>',
+  pos: '<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>',
+  mat: '<path d="M4 7l8-4 8 4-8 4z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/>',
+  sec: '<rect x="5" y="5" width="14" height="14" rx="1"/><path d="M5 12h14M12 5v14" stroke-dasharray="2 2"/>',
+  degr: '<path d="M3 20h5v-5h5v-5h5V5h3"/>'
+};
+function showTab(k, init) {
+  if (!S) return;
+  S.tab = k; TAB_MEM[S.kind] = k;
+  sheetEl.querySelectorAll('.tabp').forEach(p => { p.hidden = p.dataset.tabp !== k; });
+  sheetEl.querySelectorAll('[data-act="stab"]').forEach(b => b.classList.toggle('on', b.dataset.v === k));
+  const first = sheetEl.querySelector(`.tabp[data-tabp="${k}"] [data-field]`);
+  if (first) { S.active = first.dataset.field; S.fresh = true; } else if (!init) S.active = null;
+  if (!init) syncFields();
+}
+// Cancelar: desfaz o que foi mudado neste cartão (o primeiro toque de edição guardou o estado anterior) e fecha
+function cancelSheet() {
+  if (S && S.committed && undoStack.length) { wallNav = null; stopCompass(); restore(undoStack.pop()); toast('Alterações descartadas.'); }
+  else closeSheet();
+}
+const FOOT_OK = (ok = 'Concluir', del = '') => (del ? `<button class="btn danger sh-del" data-act="del" aria-label="${esc(del)}">${TRASH}</button>` : '') +
+  `<button class="btn" data-act="cancel">Cancelar</button><button class="btn primary" data-act="ok" id="shOk">${ok}</button>`;
+// botões "Anda A / Anda B": o desenho mostra a ponta que se move (seta) e a que fica (ponto)
+const abBtns = cur => `<div class="ab">
+  <button data-act="end" data-v="a" class="${cur === 'a' ? 'on' : ''}"><svg viewBox="0 0 70 14" aria-hidden="true"><path d="M12 7h50" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M12 2L5 7l7 5" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="62" cy="7" r="4" fill="currentColor"/></svg>Anda A</button>
+  <button data-act="end" data-v="b" class="${cur === 'b' ? 'on' : ''}"><svg viewBox="0 0 70 14" aria-hidden="true"><path d="M8 7h50" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M58 2l7 5-7 5" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="8" cy="7" r="4" fill="currentColor"/></svg>Anda B</button></div>`;
+function setMoveEnd(k) {
+  if (!S) return;
+  S.moveEnd = k; sheetEl.querySelectorAll('[data-act="end"]').forEach(b => b.classList.toggle('on', b.dataset.v === k)); render();
+}
+// ponta A ou B tocada no desenho, com o cartão da parede (ou do lado do terreno) aberto
+function abEndAt(p) {
+  if (!S || !S.moveEnd) return null;
+  const f = F(); let A, B;
+  if (S.kind === 'wall') { const w = f.walls.find(x => x.id === S.id); if (!w) return null; const g = wallGeom(f, w); A = g.A; B = g.B; }
+  else if (S.kind === 'lotface' && f.lot) { A = f.lot.pts[S.i]; B = f.lot.pts[(S.i + 1) % f.lot.pts.length]; }
+  if (!A || !B) return null;
+  const d = q => Math.hypot(q.x * cam.z + cam.ox - p.x, q.y * cam.z + cam.oy - p.y);
+  const da = d(A), db = d(B);
+  return Math.min(da, db) > 26 ? null : da <= db ? 'a' : 'b';
+}
+// seção que abre e fecha; o estado fica guardado em ACC enquanto o app está aberto
+const ACC = { pd: false, walls: false, fin: false, ph: false, obs: false, prof: false };
+const CHEV = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const accSec = (k, title, sum, body) => `<button class="acc-h" data-act="acc" data-v="${k}" aria-expanded="${ACC[k] ? 'true' : 'false'}"><div><b>${title}</b><span id="accS-${k}">${sum}</span></div>${CHEV}</button>
+  <div class="acc-b" id="acc-${k}"${ACC[k] ? '' : ' hidden'}>${body}</div>`;
+function toggleAcc(el) {
+  const k = el.dataset.v, b = $('#acc-' + k); if (!b) return;
+  ACC[k] = b.hidden; b.hidden = !ACC[k]; el.setAttribute('aria-expanded', ACC[k] ? 'true' : 'false');
+  if (ACC[k]) setTimeout(() => el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 30);
+}
+const KB_IC = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>';
 function touch() { if (S && !S.committed) { commit(); S.committed = true; doc.example = false; } }
 function syncFields() {
   if (!S) return;
@@ -2711,20 +2954,17 @@ sheetEl.addEventListener('click', e => {
   if (t.hasAttribute('data-close')) { closeSheet(); return; }
   if (t.dataset.key) {
     if (!S.active) return;
-    const k = t.dataset.key, cur = S.fields[S.active].value, wasFresh = S.fresh;
+    const k = t.dataset.key, fd = S.fields[S.active], cur = String(fd.value), wasFresh = S.fresh;
+    if (fd.int == null) fd.int = /^\d*$/.test(cur) && cur !== '';
     S.fresh = false;
-    let s;
-    if (k === 'back') s = cur.slice(0, -1);
-    else {
-      // a primeira tecla substitui o valor mostrado
-      s = wasFresh ? '' : cur;
-      if (k === ',') { if (!s.includes(',')) s = (s || '0') + ','; }
-      else if (s.replace(',', '').length < 6) s += k;
-    }
-    setField(S.active, s); return;
+    setField(S.active, keyInput(cur, k, wasFresh, fd.int)); return;
   }
   if (t.classList.contains('num')) { S.active = t.dataset.field; S.fresh = true; syncFields(); return; }
   const act = t.dataset.act; if (!act) return;
+  if (act === 'cancel' && !S.on.cancel) { cancelSheet(); return; }
+  if (act === 'acc') { toggleAcc(t); return; }
+  if (act === 'stab') { showTab(t.dataset.v); return; }
+  if (act === 'ok' && !S.on.ok) { closeSheet(); return; }
   if (act === 'set') { S.active = t.dataset.field; S.fresh = true; setField(t.dataset.field, fmt(+t.dataset.val, +(t.dataset.dec || 2))); return; }
   S.on[act] && S.on[act](t);
 });
@@ -2737,46 +2977,61 @@ function deltaText(d) {
 const thField = w => ({ value: fmt(wth(w) * 100, 0), live: v => { if (v >= 3 && v <= 100) { touch(); w.th = v / 100; save(); render(); } } });
 const thBlock = () => `<div class="field"><span class="lbl">Espessura</span>
     <div class="row"><button class="num sm" data-field="th"></button><span class="unit">cm</span>${chipsSet('th', [10, 12, 15, 20, 25, 30], 0)}</div></div>`;
-function openWallSheet(id) {
+// keep: o que continua igual quando o cartão é redesenhado (ponta escolhida, "Mais opções" aberto, edição já guardada para o Cancelar)
+function openWallSheet(id, keep = {}) {
   const f = F(), w = f.walls.find(x => x.id === id); if (!w) return;
   sel = { type: 'wall', id };
   const g = wallGeom(f, w), arc = !!w.s, init = w.note ?? w.measured ?? g.L;
-  const status = w.note != null ? 'medida anotada sem ajuste' : (w.measured != null && Math.abs(w.measured - g.L) < 0.005 ? 'medida conferida' : 'medida estimada pela grade');
-  const arcSub = () => { const gg = wallGeom(F(), w), a = arcInfo(gg.A, gg.B, w.s); return `Curva · raio ${fmt(a.R)} m · desenvolvimento ${fmt(a.R * a.sweep)} m · ${w.rm ? 'raio informado' : 'raio automático'}`; };
-  const fields = { len: { value: fmt(init), live: v => { $('#dlt').textContent = deltaText(v - g.L); } }, th: thField(w) };
+  const arcSub = () => { const gg = wallGeom(F(), w), a = arcInfo(gg.A, gg.B, w.s); return `Curva · raio ${fmt(a.R)} m · desenvolvimento ${fmt(a.R * a.sweep)} m`; };
+  const upOk = v => { const b = $('#shOk'); if (b) b.textContent = S.lenEdited && Number.isFinite(v) ? `Ajustar ${fmt(v)} m` : 'Concluir'; };
+  const fields = { len: { value: fmt(init), live: v => { $('#dlt').textContent = deltaText(v - wallGeom(F(), w).L); S.lenEdited = true; upOk(v); render(); } }, th: thField(w) };
   if (arc) fields.R = { value: fmt(arcInfo(g.A, g.B, w.s).R), live: v => {
     const L = wallGeom(F(), w).L;
     if (v >= L / 2 - 1e-6 && v <= 500) { touch(); w.rm = v; w.s = sFromR(L, v, Math.sign(w.s)); save(); render(); $('#shSub').textContent = arcSub(); }
   } };
-  const reopen = () => openWallSheet(id), refs = wallRefs(f, w);
+  const reopen = (more = S && S.more) => { const k = { moveEnd: S && S.moveEnd, more, committed: S && S.committed }; openWallSheet(id, k); };
+  const refs = wallRefs(f, w), more = !!keep.more;
+  const moreSum = `${wtype(w).c} · ${fmt(wth(w) * 100, 0)} cm${w.obs ? ' · obs.' : ''}`;
   openSheet({
-    kind: 'wall', id, moveEnd: 'b', active: 'len',
-    title: arc ? 'Parede curva' : 'Parede', sub: `${refs.length ? refs.join(' · ') + ' · ' : ''}${arc ? arcSub() : `desenho ${fmt(g.L)} m · ${status}`}`, fields,
+    kind: 'wall', id, moveEnd: keep.moveEnd || 'b', active: 'len', more,
+    title: arc ? 'Parede curva' : 'Parede', sub: `${refs.length ? refs.join(' · ') + ' · ' : ''}${arc ? arcSub() : `desenho ${fmt(g.L)} m`}`, fields,
     body: `
       ${okLine(f, w)}
-      <div class="field"><span class="lbl">${arc ? 'Corda (reta entre as pontas A e B)' : 'Medida real'}</span>
-        <div class="row"><button class="num" data-field="len"></button><span class="unit">m</span><span class="small muted grow" id="dlt">${deltaText(init - g.L)}</span></div></div>
+      <div class="field"><span class="lbl">${arc ? 'Corda (reta entre A e B)' : 'Medida real'}</span>
+        <div class="row nowrap"><button class="num big" data-field="len"></button><span class="unit">m</span></div>
+        <span class="small muted" id="dlt">${deltaText(init - g.L)}</span></div>
+      <div class="steps">${[-0.10, -0.05, 0.05, 0.10].map(d => `<button data-act="step" data-d="${d}">${d > 0 ? '+' : '−'}${Math.round(Math.abs(d) * 100)} cm</button>`).join('')}</div>
       ${arc ? `<div class="field"><span class="lbl">Raio</span>
-        <div class="row"><button class="num sm" data-field="R"></button><span class="unit">m</span><button class="chip" data-act="semi">Semicírculo</button><button class="chip" data-act="flip">Inverter lado</button></div>
-        <span class="small muted">Automático: vem do ponto marcado no desenho. Digite o raio medido para fixá-lo.</span></div>` : ''}
-      ${thBlock()}
+        <div class="row"><button class="num sm" data-field="R"></button><span class="unit">m</span><button class="chip" data-act="semi">Semicírculo</button><button class="chip" data-act="flip">Inverter lado</button></div></div>` : ''}
       ${keypad()}
-      <div class="field"><span class="lbl">Ao ajustar, mover a ponta</span>
-        <div class="seg"><button data-act="end" data-v="a">A</button><button data-act="end" data-v="b" class="on">B</button></div>
-        <span class="small muted">Só a ponta escolhida anda. As paredes ligadas a ela acompanham e mudam de medida; a parede paralela e o resto do desenho não mudam.</span></div>
-      <div class="row"><button class="btn primary grow" data-act="apply">${arc ? 'Ajustar corda' : 'Ajustar desenho'}</button><button class="btn grow" data-act="note">Só anotar</button></div>
-      <span class="small muted">Só anotar: registra a medida sem mexer no desenho (aparece com *).</span>
-      <div class="field"><span class="lbl">Tipo de parede</span>
-        <div class="chips">${WALL_TYPES.map(t => `<button class="chip${t.k === (w.type || 'ceramico') ? ' on' : ''}" data-act="type" data-v="${t.k}">${esc(t.c)}</button>`).join('')}</div>
-        <input class="txt" data-input="wobs" value="${esc(w.obs || '')}" placeholder="Observação da parede (opcional)" autocomplete="off"></div>
-      <div class="divider"></div>
-      <div class="row">${arc ? '<button class="btn sm" data-act="straight">Tornar reta</button>'
-        : '<button class="btn sm" data-act="addPorta">+ Porta</button><button class="btn sm" data-act="addJanela">+ Janela</button><button class="btn sm" data-act="bend">Curvar</button>'}
-        <span class="grow"></span><button class="btn sm danger" data-act="del">Excluir parede</button></div>`,
+      <div class="field"><span class="lbl">Qual ponta anda</span>${abBtns(keep.moveEnd || 'b')}</div>
+      <div class="row nowrap"><button class="btn grow" data-act="note">Só anotar</button>
+        <button class="btn grow more-tg" data-act="more" aria-expanded="${more}"><span>${more ? 'Menos opções' : esc(moreSum)}</span>${CHEV}</button></div>
+      <div class="acc-b" id="wMore"${more ? '' : ' hidden'}>
+        <div class="field"><span class="lbl">Tipo de parede</span>
+          <div class="chips tight">${WALL_TYPES.map(t => `<button class="chip${t.k === (w.type || 'ceramico') ? ' on' : ''}" data-act="type" data-v="${t.k}">${esc(t.c)}</button>`).join('')}</div></div>
+        ${thBlock()}
+        <input class="txt" data-input="wobs" value="${esc(w.obs || '')}" placeholder="Observação da parede (opcional)" autocomplete="off">
+        <div class="row">${arc ? '<button class="btn sm" data-act="straight">Tornar reta</button>'
+          : '<button class="btn sm" data-act="addPorta">+ Porta</button><button class="btn sm" data-act="addJanela">+ Janela</button><button class="btn sm" data-act="bend">Curvar</button>'}
+          <span class="grow"></span><button class="btn sm danger" data-act="del">Excluir parede</button></div>
+      </div>`,
+    foot: FOOT_OK(),
     on: {
       okw() { touch(); w.measured = wallGeom(F(), w).L; delete w.note; save(); reopen(); toast('Medida conferida.'); },
-      end(el) { S.moveEnd = el.dataset.v; sheetEl.querySelectorAll('[data-act="end"]').forEach(b => b.classList.toggle('on', b === el)); render(); },
-      apply() {
+      end(el) { setMoveEnd(el.dataset.v); },
+      step(el) {
+        const base = parseNum(S.fields.len.value), v = Math.round(((Number.isFinite(base) ? base : g.L) + +el.dataset.d) * 100) / 100;
+        if (v < 0.1) return;
+        S.active = 'len'; setField('len', fmt(v)); S.fresh = true;
+      },
+      more() {
+        S.more = !S.more; const b = $('#wMore'); b.hidden = !S.more;
+        const t = sheetEl.querySelector('[data-act="more"]'); t.setAttribute('aria-expanded', S.more); t.querySelector('span').textContent = S.more ? 'Menos opções' : moreSum;
+        if (S.more) setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 30);
+      },
+      ok() {
+        if (!S.lenEdited) { closeSheet(); return; }
         const v = parseNum(S.fields.len.value);
         if (!(v >= 0.1 && v <= 200)) { toast('Informe uma medida entre 0,10 e 200 m.'); return; }
         touch(); stretchWall(w, v, S.moveEnd); save();
@@ -2802,6 +3057,7 @@ function openWallSheet(id) {
       del() { touch(); const ff = F(); ff.walls = ff.walls.filter(x => x.id !== w.id); cleanup(ff); save(); closeSheet(); }
     }
   });
+  if (keep.committed) S.committed = true;
   revealWall(g);
 }
 // situação da medida: verde quando conferida (ou anotada), laranja quando ainda é a da grade
@@ -2835,55 +3091,62 @@ function openWallCheck() {
   if (!wallNav.ids.length) { wallNav = null; closeSheet(); return; }
   wallNav.i = clamp(wallNav.i, 0, wallNav.ids.length - 1);
   const id = wallNav.ids[wallNav.i], w = f.walls.find(x => x.id === id), g = wallGeom(f, w), refs = wallRefs(f, w);
-  const nOk = wallNav.ids.filter(x => wallOk(f, f.walls.find(y => y.id === x))).length;
+  const okOf = x => { const ff = F(), y = ff.walls.find(q => q.id === x); return !!y && wallOk(ff, y); };
+  const nOk = wallNav.ids.filter(okOf).length, n = wallNav.ids.length, last = wallNav.i === n - 1;
   const step = d => {
     if (wallNav.i + d >= wallNav.ids.length) {
-      const ff = F(), tot = wallNav.ids.length, c = wallNav.ids.filter(x => { const y = ff.walls.find(q => q.id === x); return y && wallOk(ff, y); }).length;
-      wallNav = null; closeSheet(); toast(`Fim da conferência: ${c === tot ? 'todas as' : c + ' de ' + tot} paredes conferidas.`); return;
+      const tot = wallNav.ids.length, c = wallNav.ids.filter(okOf).length;
+      wallNav = null; closeSheet(); toast(`Fim da medição: ${c === tot ? 'todas as' : c + ' de ' + tot} paredes conferidas.`); return;
     }
     wallNav.i = Math.max(0, wallNav.i + d); openWallCheck();
   };
+  const nextLbl = v => S && S.lenEdited && Number.isFinite(v) ? `Ajustar ${fmt(v)} m ›` : last ? 'Terminar' : 'Próxima ›';
+  const valid = () => { const v = parseNum(S.fields.len.value); if (!(v >= 0.1 && v <= 200)) { toast('Informe uma medida entre 0,10 e 200 m.'); return null; } return v; };
   sel = { type: 'wall', id };
   openSheet({
     kind: 'wall', id, check: true, dock: VW < 720, moveEnd: 'b', active: 'len',
-    title: `Conferir paredes · ${wallNav.i + 1} de ${wallNav.ids.length}`, sub: `${refs.join(' · ') || 'Parede sem ambiente'}${w.s ? ' · curva (medida da corda)' : ''} · ${nOk} conferida${nOk === 1 ? '' : 's'}`,
-    fields: { len: { value: fmt(w.note ?? g.L), live: v => { $('#dlt').textContent = deltaText(v - g.L); } } },
+    title: `Medir paredes · ${wallNav.i + 1} de ${n}`, sub: `${refs.join(' · ') || 'Parede sem ambiente'}${w.s ? ' · curva (medida da corda)' : ''} · ${nOk} conferida${nOk === 1 ? '' : 's'}`,
+    fields: { len: { value: fmt(w.note ?? g.L), live: v => { $('#dlt').textContent = deltaText(v - wallGeom(F(), w).L); S.lenEdited = true; const b = $('#shOk'); if (b) b.textContent = nextLbl(v); render(); } } },
     body: `
-      ${wallOk(f, w) ? okLine(f, w) : `<div class="okline"><span class="grow">Pela grade: <b>${fmt(g.L)} m</b></span></div>`}
-      <button class="btn primary" data-act="okw">✓ Confere${wallOk(f, w) ? ' e seguir' : ` · ${fmt(g.L)} m`}</button>
-      <div class="field"><span class="lbl">Medida real, se for diferente</span>
-        <div class="row"><button class="num" data-field="len"></button><span class="unit">m</span><span class="small muted grow" id="dlt">${deltaText((w.note ?? g.L) - g.L)}</span></div></div>
+      <div class="prog">${wallNav.ids.map((x, j) => `<button data-act="jump" data-v="${j}" class="${j === wallNav.i ? 'on' : okOf(x) ? 'ok' : ''}">${j + 1}${okOf(x) && j !== wallNav.i ? '✓' : ''}</button>`).join('')}</div>
+      <button class="btn okbig" data-act="okw">✓ Confere${wallOk(f, w) ? '' : ` ${fmt(g.L)} m`}${last ? '' : ' e próxima'}</button>
+      <div class="field"><span class="lbl">Ou digite a medida real</span>
+        <div class="row nowrap"><button class="num big" data-field="len"></button><span class="unit">m</span></div>
+        <span class="small muted" id="dlt">${deltaText((w.note ?? g.L) - g.L)}</span></div>
       ${keypad()}
-      <div class="row"><span class="small muted">Mover a ponta</span><div class="seg"><button data-act="end" data-v="a">A</button><button data-act="end" data-v="b" class="on">B</button></div>
-        <button class="btn sm" data-act="apply">Ajustar</button><button class="btn sm" data-act="note">Só anotar</button></div>
-      <div class="row"><button class="btn" data-act="prev" ${wallNav.i ? '' : 'disabled'}>‹ Anterior</button><span class="grow"></span><button class="btn sm" data-act="full">Mais opções</button><span class="grow"></span><button class="btn" data-act="next">${wallNav.i === wallNav.ids.length - 1 ? 'Terminar' : 'Próxima ›'}</button></div>`,
+      ${abBtns('b')}
+      <div class="row nowrap"><button class="btn grow" data-act="note">Só anotar</button><button class="btn grow" data-act="full">Mais opções</button></div>`,
+    foot: `<button class="btn" data-act="prev" aria-label="Parede anterior" style="flex:none;width:56px"${wallNav.i ? '' : ' disabled'}>‹</button><button class="btn" data-act="cancel">Sair</button><button class="btn primary" data-act="next" id="shOk">${nextLbl(NaN)}</button>`,
     on: {
       okw() { touch(); if (!wallOk(F(), w)) { w.measured = wallGeom(F(), w).L; delete w.note; save(); } step(1); },
-      end(el) { S.moveEnd = el.dataset.v; sheetEl.querySelectorAll('[data-act="end"]').forEach(b => b.classList.toggle('on', b === el)); render(); },
-      apply() {
-        const v = parseNum(S.fields.len.value); if (!(v >= 0.1 && v <= 200)) { toast('Informe uma medida entre 0,10 e 200 m.'); return; }
+      end(el) { setMoveEnd(el.dataset.v); },
+      next() {
+        if (!S.lenEdited) { step(1); return; }
+        const v = valid(); if (v == null) return;
         touch(); stretchWall(w, v, S.moveEnd); save(); toast(`Ajustada para ${fmt(v)} m.`); step(1);
       },
-      note() {
-        const v = parseNum(S.fields.len.value); if (!(v >= 0.1 && v <= 200)) { toast('Informe uma medida entre 0,10 e 200 m.'); return; }
-        touch(); w.note = v; delete w.measured; save(); step(1);
-      },
-      prev() { step(-1); }, next() { step(1); },
+      note() { const v = valid(); if (v == null) return; touch(); w.note = v; delete w.measured; save(); step(1); },
+      prev() { step(-1); },
+      jump(el) { wallNav.i = +el.dataset.v; openWallCheck(); },
+      cancel() { const c = wallNav ? wallNav.ids.filter(okOf).length : 0, t = wallNav ? wallNav.ids.length : 0; wallNav = null; closeSheet(); toast(`Medição interrompida: ${c} de ${t} paredes conferidas.`); },
       full() { wallNav = null; openWallSheet(id); }
     }
   });
   focusWall(g);
 }
 
+const IC_W = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>';
+const IC_H = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg>';
+const IC_SILL = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M12 16V4M8 8l4-4 4 4"/></svg>';
 function openOpSheet(id) {
   const f = F(), o = f.ops.find(x => x.id === id); if (!o) return;
   sel = { type: 'op', id };
-  const isP = o.type === 'porta', k = opKind(o), K = OPK[k], widths = K.ws, nm = K.n.toLowerCase();
+  const isP = o.type === 'porta', k = opKind(o), K = OPK[k], widths = K.ws, gate = isGate(k);
   const wallL = () => opGeom(F(), o).g.L;
   const after = () => { fixOps(); save(); render(); upRest(); };
   const upRest = () => {
     for (const k in S.fields) if (k !== S.active) S.fields[k].value = fmt(S.fields[k].get());
-    $('#shSub').textContent = subTxt(); $('#tB').textContent = `Até a ponta B: ${fmt(Math.max(0, wallL() - o.t - o.w))} m. As pontas A e B aparecem no desenho.`; syncFields();
+    $('#shSub').textContent = subTxt(); const tb = $('#tB'); if (tb) tb.textContent = `Até a ponta B: ${fmt(Math.max(0, wallL() - o.t - o.w))} m`; syncFields();
   };
   const subTxt = () => `${fmt(o.w)} × ${fmt(o.h)} m${isP ? '' : ` · peitoril ${fmt(o.sill ?? 1)} m`} · ${isLotId(o.wall) ? `muro do lado ${+o.wall.slice(4) + 1} do terreno` : 'parede'} de ${fmt(wallL())} m`;
   const fields = {
@@ -2894,33 +3157,39 @@ function openOpSheet(id) {
   if (!isP) fields.sill = { get: () => o.sill ?? 1, live: v => { touch(); o.sill = v; after(); } };
   if (k === 'pconj') fields.wp = { get: () => o.wp ?? 0.9, live: v => { if (v >= 0.5 && v <= o.w - 0.3) { touch(); o.wp = v; after(); } } };
   for (const k in fields) fields[k].value = fmt(fields[k].get());
+  const hs = isP ? (gate ? [2.0, 2.3, 2.5, 3.0] : [2.1, 2.2, 2.4]) : [0.6, 1.0, 1.2, 1.5];
+  const acts = { giro: [['hinge', 'Trocar dobradiça'], ['side', 'Abrir para o outro lado']], pped: [['hinge', 'Trocar dobradiça'], ['side', 'Abrir para o outro lado']],
+    pelev: [['side', 'Levantar para o outro lado']], pconj: [['hinge', 'Pedestres na outra ponta'], ['side', 'Abrir para o outro lado']],
+    dupla: [['side', 'Abrir para o outro lado']], correr: [['hinge', 'Correr para o outro lado'], ['side', 'Trocar de face']], jgiro: [['side', 'Abrir para o outro lado']] }[k] || [];
+  const nm = gate ? 'portão' : isP ? 'porta' : 'janela';
+  // valor atual (toque para digitar) e as medidas mais comuns na mesma linha
+  const row = (ic, lbl, chips, fk) => `<div class="fr">${ic}<div class="field"><span class="lbl">${lbl} · m</span>
+    <div class="row nowrap" style="align-items:flex-start;gap:6px"><button class="num sm" data-field="${fk}" style="min-width:84px"></button><div class="grow sm-chips">${chips}</div></div></div></div>`;
   openSheet({
     kind: 'op', id, active: 'w', title: `${opCodes()[o.id] || ''} · ${K.n}`, sub: subTxt(), fields,
+    tabs: [{ k: 'med', n: 'Medidas' }, { k: 'tipo', n: 'Tipo' }].concat(acts.length ? [{ k: 'abert', n: 'Abertura' }] : []).concat([{ k: 'pos', n: 'Posição' }]),
     body: `
-      <div class="field"><span class="lbl">Tipo</span>
-        <div class="chips">${Object.keys(OPK).filter(x => OPK[x].t === o.type).map(x => `<button class="chip${x === k ? ' on' : ''}" data-act="kind" data-v="${x}">${esc(OPK[x].n)}</button>`).join('')}</div></div>
-      <div class="field"><span class="lbl">Largura</span>
-        ${chipsSet('w', widths)}
-        <div class="row"><button class="num sm" data-field="w"></button><span class="unit">m</span></div></div>
-      <div class="field"><span class="lbl">Distância da ponta A</span>
-        <div class="row"><button class="num sm" data-field="t"></button><span class="unit">m</span><button class="btn sm" data-act="center">Centralizar no vão</button></div>
-        <span class="small muted" id="tB"></span>
-        <span class="small muted">Também dá para arrastar a ${nm} ao longo da parede.</span></div>
-      <div class="row">
-        <div class="field"><span class="lbl">Altura</span><div class="row"><button class="num sm" data-field="h"></button><span class="unit">m</span></div></div>
-        ${isP ? '' : `<div class="field"><span class="lbl">Peitoril</span><div class="row"><button class="num sm" data-field="sill"></button><span class="unit">m</span></div></div>`}
+      <div class="tabp" data-tabp="med">
+        ${row(IC_W, 'Largura', chipsSet('w', widths), 'w')}
+        ${row(IC_H, 'Altura', chipsSet('h', hs), 'h')}
+        ${isP ? '' : row(IC_SILL, 'Peitoril', chipsSet('sill', [0.9, 1.0, 1.1, 1.5]), 'sill')}
+        ${k === 'pconj' ? row(IC_W, 'Portão de pedestres', chipsSet('wp', [0.8, 0.9, 1.0, 1.2]), 'wp') : ''}
+        ${keypad()}
       </div>
-      ${k === 'pconj' ? `<div class="field"><span class="lbl">Largura do portão de pedestres</span>${chipsSet('wp', [0.8, 0.9, 1.0, 1.2])}
-        <div class="row"><button class="num sm" data-field="wp"></button><span class="unit">m</span></div></div>` : ''}
-      ${keypad()}
-      ${{ giro: '<div class="row"><button class="btn sm grow" data-act="hinge">Trocar dobradiça</button><button class="btn sm grow" data-act="side">Abrir para o outro lado</button></div>',
-        pped: '<div class="row"><button class="btn sm grow" data-act="hinge">Trocar dobradiça</button><button class="btn sm grow" data-act="side">Abrir para o outro lado</button></div>',
-        pelev: '<div class="row"><button class="btn sm grow" data-act="side">Levantar para o outro lado</button></div>',
-        pconj: '<div class="row"><button class="btn sm grow" data-act="hinge">Pedestres na outra ponta</button><button class="btn sm grow" data-act="side">Abrir para o outro lado</button></div>',
-        dupla: '<div class="row"><button class="btn sm grow" data-act="side">Abrir para o outro lado</button></div>',
-        correr: '<div class="row"><button class="btn sm grow" data-act="hinge">Correr para o outro lado</button><button class="btn sm grow" data-act="side">Trocar de face</button></div>',
-        jgiro: '<div class="row"><button class="btn sm grow" data-act="side">Abrir para o outro lado</button></div>' }[k] || ''}
-      <div class="row"><span class="grow"></span><button class="btn sm danger" data-act="del">Excluir ${isGate(k) ? 'portão' : isP ? 'porta' : 'janela'}</button></div>`,
+      <div class="tabp" data-tabp="tipo">
+        <div class="tgrid">${Object.keys(OPK).filter(x => OPK[x].t === o.type).map(x => `<button class="${x === k ? 'on' : ''}" data-act="kind" data-v="${x}"><svg viewBox="0 0 24 24" aria-hidden="true">${OPK[x].ic}</svg>${esc(OPK[x].n)}</button>`).join('')}</div>
+      </div>
+      ${acts.length ? `<div class="tabp" data-tabp="abert"><div class="bigact">${acts.map(([a, n]) => `<button class="btn" data-act="${a}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${TAB_IC.abert}</svg>${n}</button>`).join('')}</div>
+        <span class="small muted">O desenho muda na hora.</span></div>` : ''}
+      <div class="tabp" data-tabp="pos">
+        <div class="field"><span class="lbl">Distância da ponta A</span>
+          <div class="row nowrap"><button class="num big" data-field="t"></button><span class="unit">m</span></div>
+          <span class="small muted" id="tB"></span></div>
+        <div class="steps">${[-0.10, -0.05, 0.05, 0.10].map(d => `<button data-act="tstep" data-d="${d}">${d > 0 ? '+' : '−'}${Math.round(Math.abs(d) * 100)} cm</button>`).join('')}</div>
+        ${keypad()}
+        <button class="btn" data-act="center">Centralizar no vão</button>
+      </div>`,
+    foot: FOOT_OK('Concluir', `Excluir ${nm}`),
     on: {
       kind(el) {
         // troca o tipo mantendo a posição; a largura muda para a padrão do novo tipo se a atual não couber
@@ -2931,6 +3200,7 @@ function openOpSheet(id) {
         if (NK.wp && o.wp == null) o.wp = Math.min(NK.wp, o.w / 2);
         const c = S.committed; fixOps(); save(); openOpSheet(id); S.committed = c;
       },
+      tstep(el) { const v = Math.round(clamp(o.t + +el.dataset.d, 0, Math.max(0, wallL() - o.w)) * 100) / 100; S.active = 't'; setField('t', fmt(v)); S.fresh = true; },
       center() {
         // centro do trecho livre da parede: entre as pontas ou entre as aberturas vizinhas
         const L = wallL(), others = F().ops.filter(x => x.wall === o.wall && x.id !== o.id);
@@ -2952,57 +3222,88 @@ function wallsLine(f, r) {
   const ws = roomWalls(f, r), ok = ws.filter(w => wallOk(f, w)).length;
   return ws.length ? `${ws.length} parede${ws.length > 1 ? 's' : ''} no contorno · ${ok} com medida real` : 'Nenhuma parede no contorno (área desenhada só pelos cantos)';
 }
-function openRoomSheet(id, isNew) {
+// nome do ambiente montado com balões: nome + complemento (qualificador e número), sem abrir o teclado
+const NAME_Q = { interno: ['social', 'de serviço', 'de hóspedes', 'casal', 'solteiro'], varanda: ['frontal', 'dos fundos', 'lateral'] };
+const nameQuals = r => NAME_Q[r.cat || 'interno'] || ['frontal', 'dos fundos', 'lateral'];
+function parseRoomName(r) {
+  const names = catOf(r).names.slice().sort((a, b) => b.length - a.length), s = (r.name || '').trim();
+  const base = names.find(n => s === n || s.startsWith(n + ' ')) || '';
+  let rest = base ? s.slice(base.length).trim() : s;
+  const m = rest.match(/(?:^|\s)(\d+)$/), num = m ? m[1] : ''; if (m) rest = rest.slice(0, m.index).trim();
+  const qual = nameQuals(r).includes(rest) ? rest : '';
+  return { base, qual, num, free: base ? (qual || !rest ? '' : rest) : s };
+}
+const joinRoomName = p => [p.base, p.qual, p.num].filter(Boolean).join(' ');
+// próximo número livre para o mesmo nome neste pavimento (um "Quarto" sem número conta como 1)
+function nextRoomNum(f, r, base) {
+  const ns = f.rooms.filter(x => x !== r && x.name && (x.name === base || x.name.startsWith(base + ' ')))
+    .map(x => { const m = x.name.match(/\s(\d+)$/); return m ? +m[1] : 1; });
+  return ns.length ? String(Math.max(...ns) + 1) : '';
+}
+function openRoomSheet(id, isNew, keep = {}) {
   const f = F(), r = f.rooms.find(x => x.id === id); if (!r) return;
   if (r.cat === 'piso') { openFinSheet('room', id, isNew); return; }
   if (r.cat === 'cobertura') { openRoofSheet(id, isNew); return; }
   sel = { type: 'room', id };
   const cat = catOf(r), pool = r.cat === 'piscina', pd = hasPD(r);
-  const stats = () => {
-    const i = roomInfo(F(), r), third = pd ? [fmt(i.area * r.pd, 1), 'Volume (m³)'] : pool ? [fmt(i.area * (r.prof ?? 1.4), 1), 'Volume (m³)'] : null;
-    return `<div class="stat"><b>${fmt(i.area)}</b><span>Área (m²)</span></div><div class="stat"><b>${fmt(i.per)}</b><span>Perímetro (m)</span></div>${third ? `<div class="stat"><b>${third[0]}</b><span>${third[1]}</span></div>` : ''}`;
+  const subTxt = () => {
+    const i = roomInfo(F(), r), vol = pd ? i.area * r.pd : pool ? i.area * (r.prof ?? 1.4) : null;
+    return `${cat.short} · ${fmt(i.area)} m² · perím. ${fmt(i.per)} m${vol != null ? ` · ${fmt(vol, 1)} m³` : ''}`;
   };
-  const upStats = () => { const el = $('#rStats'); if (el) el.innerHTML = stats(); };
+  const upSub = () => { const el = $('#shSub'); if (el) el.textContent = subTxt(); };
   const fields = {};
-  if (pd) fields.pd = { value: fmt(r.pd), live: v => { if (v >= 1 && v <= 20) { touch(); r.pd = v; doc.pd = v; save(); render(); upStats(); } } };
-  if (pool) fields.prof = { value: fmt(r.prof ?? 1.4), live: v => { if (v > 0 && v <= 10) { touch(); r.prof = v; save(); render(); upStats(); } } };
+  if (pd) fields.pd = { value: fmt(r.pd), live: v => { if (v >= 1 && v <= 20) { touch(); r.pd = v; doc.pd = v; save(); render(); upSub(); const s = $('#accS-pd'); if (s) s.textContent = `${fmt(v)} m`; } } };
+  if (pool) fields.prof = { value: fmt(r.prof ?? 1.4), live: v => { if (v > 0 && v <= 10) { touch(); r.prof = v; save(); render(); upSub(); const s = $('#accS-prof'); if (s) s.textContent = `${fmt(v)} m${r.rev ? ' · ' + r.rev : ''}`; } } };
+  const P = parseRoomName(r), quals = nameQuals(r);
+  const nameChips = () => `
+      <div class="chips tight" id="rNames">${cat.names.map(n => `<button class="chip${n === P.base ? ' on' : ''}" data-act="nbase" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div>
+      <div class="chips tight" id="rCompl">${['1', '2', '3', '4'].map(n => `<button class="chip n1${n === P.num ? ' on' : ''}" data-act="nnum" data-v="${n}">${n}</button>`).join('')}${quals.map(q => `<button class="chip${q === P.qual ? ' on' : ''}" data-act="nqual" data-v="${esc(q)}">${esc(q)}</button>`).join('')}</div>`;
+  const setName = () => {
+    touch(); r.name = P.free && !P.base ? P.free : joinRoomName(P); save(); render();
+    sheetEl.querySelector('.sh-title').textContent = roomName(F(), r) || 'Sem nome';
+    sheetEl.querySelectorAll('#rNames .chip').forEach(b => b.classList.toggle('on', b.dataset.v === P.base));
+    sheetEl.querySelectorAll('#rCompl .chip').forEach(b => b.classList.toggle('on', b.dataset.v === P.num || b.dataset.v === P.qual));
+    const t = $('#rName'); if (t && document.activeElement !== t) t.value = r.name;
+  };
+  const ws = pd ? roomWallList(f, r) : [], nOk = ws.filter(s => wallOk(f, s.w)).length;
+  const finKs = finKeys(r), finSet = finKs.filter(k => roomFinVal(f, r, k));
+  const photosSum = n => n ? `${n} foto${n > 1 ? 's' : ''}` : 'Nenhuma foto';
   openSheet({
-    kind: 'room', id, active: pd ? 'pd' : pool ? 'prof' : null,
-    title: isNew ? `Nova área · ${cat.short}` : cat.n,
-    sub: isNew ? (pool ? 'Contorno fechado. Informe a profundidade e o revestimento.' : 'Contorno fechado. Confira o tipo e dê um nome.') : roomName(f, r),
-    fields,
+    kind: 'room', id, active: null,
+    title: roomName(f, r) || 'Sem nome', sub: subTxt(), fields,
+    headExtra: `<button class="sh-kb" data-act="nkb" aria-label="Digitar outro nome">${KB_IC}</button>`,
     body: `
-      <div class="field"><span class="lbl">Tipo</span>
-        <div class="chips">${REGION_CATS.map(k => `<button class="chip${k === r.cat ? ' on' : ''}" data-act="cat" data-v="${k}">${esc(CATS[k].short)}</button>`).join('')}</div></div>
-      <div class="field"><label class="lbl" for="rName">Nome</label>
-        <input class="txt" id="rName" type="text" value="${esc(r.name)}" placeholder="Ex.: ${esc(cat.names[0] || 'Nome')}" autocomplete="off">
-        ${chipsPick('name', cat.names, r.name)}</div>
-      ${pd ? `<div class="field"><span class="lbl">Pé-direito</span>${chipsSet('pd', [2.4, 2.5, 2.6, 2.7, 2.8, 3.0])}
-        <div class="row"><button class="num sm" data-field="pd"></button><span class="unit">m</span></div></div>` : ''}
-      ${pool ? `<div class="field"><span class="lbl">Profundidade</span>${chipsSet('prof', [1.2, 1.4, 1.5, 1.8, 2.0])}
-        <div class="row"><button class="num sm" data-field="prof"></button><span class="unit">m</span></div></div>` : ''}
-      ${pd || pool ? keypad() : ''}
-      ${pool ? `<div class="field"><span class="lbl">Revestimento / estrutura</span>${chipsPick('rev', POOL_REV, r.rev)}
-        <input class="txt" id="rRev" data-input="revtxt" value="${esc(r.rev || '')}" placeholder="Outro: descreva" autocomplete="off"></div>` : ''}
-      <div class="stats" id="rStats">${stats()}</div>
-      ${hasPD(r) ? (() => { const ws = roomWallList(f, r); return `<div class="field"><span class="lbl">Paredes deste ambiente · ${esc(wallsLine(f, r))}</span>
-        ${ws.length ? `<div class="wlist">${ws.map(s => `<button data-act="wsel" data-v="${s.w.id}"><b>Parede ${s.n}</b>${wallOk(f, s.w) ? '<span class="ok">✓</span>' : ''}<span>${fmt(s.L)} m</span><span class="grow">${esc(wtype(s.w).c)} · ${esc(finText(faceFin(r, s.w)) || 'acabamento não informado')}${ownFace(r, s.w) ? ' (próprio)' : ''}</span></button>`).join('')}</div>
-          <div class="row"><button class="btn sm" data-act="wcheck">Conferir as paredes deste ambiente</button></div>` : '<span class="small muted">Este contorno não passa por paredes desenhadas.</span>'}</div>`; })() : ''}
-      ${finKeys(r).length ? `<div class="field"><span class="lbl">Acabamentos</span><div class="fin-sum">${finSummary(f, r)}</div>
-        <div class="row"><button class="btn sm" data-act="fin">Definir acabamentos</button></div></div>` : ''}
-      <div class="field"><span class="lbl">Fotos do local</span>
-        <div class="photos" id="rPhotos"></div>
-        <div class="row"><button class="btn sm" data-act="cam">Tirar foto</button><button class="btn sm" data-act="gal">Da galeria</button></div>
-        <span class="small muted">Ficam guardadas só neste aparelho e saem no PDF (não aparecem no PNG nem no DXF).</span></div>
-      <div class="field"><label class="lbl" for="rObs">Observação</label>
-        <textarea class="txt" id="rObs" data-input="obs" placeholder="Ex.: forro de gesso rebaixado na entrada">${esc(r.obs)}</textarea></div>
-      <div class="row">${isNew ? '<button class="btn primary sm" data-close>Concluir</button>' : ''}<span class="grow"></span><button class="btn sm danger" data-act="del">Excluir</button></div>`,
+      <div class="chips tight">${REGION_CATS.map(k => `<button class="chip${k === r.cat ? ' on' : ''}" data-act="cat" data-v="${k}">${esc(CATS[k].short)}</button>`).join('')}</div>
+      <div class="row nowrap" id="rNameRow"${keep.kb ? '' : ' hidden'}><input class="txt" id="rName" type="text" value="${esc(r.name)}" placeholder="Ex.: ${esc(cat.names[0] || 'Nome')}" autocomplete="off"></div>
+      <div class="field"><span class="lbl">Nome</span>${nameChips()}</div>
+      ${pd ? accSec('pd', 'Pé-direito', `${fmt(r.pd)} m`, `${chipsSet('pd', [2.4, 2.5, 2.6, 2.7, 2.8, 3.0])}
+        <div class="row"><button class="num sm" data-field="pd"></button><span class="unit">m</span><span class="small muted">outra medida: toque no número</span></div>${keypad()}`) : ''}
+      ${pool ? accSec('prof', 'Profundidade e revestimento', `${fmt(r.prof ?? 1.4)} m${r.rev ? ' · ' + esc(r.rev) : ''}`, `${chipsSet('prof', [1.2, 1.4, 1.5, 1.8, 2.0])}
+        <div class="row"><button class="num sm" data-field="prof"></button><span class="unit">m</span></div>${keypad()}
+        ${chipsPick('rev', POOL_REV, r.rev)}
+        <input class="txt" id="rRev" data-input="revtxt" value="${esc(r.rev || '')}" placeholder="Outro: descreva" autocomplete="off">`) : ''}
+      ${pd ? accSec('walls', 'Paredes', ws.length ? `${ws.length} · ${nOk === ws.length ? 'todas conferidas' : nOk ? nOk + ' conferida' + (nOk > 1 ? 's' : '') : 'nenhuma conferida'}` : 'Contorno sem paredes desenhadas',
+        ws.length ? `<div class="wgrid">${ws.map(s => `<button data-act="wsel" data-v="${s.w.id}"><b>Parede ${s.n}</b>${wallOk(f, s.w) ? '<span class="ok">✓</span>' : ''}<span>${fmt(s.L)} m</span></button>`).join('')}</div>
+          <button class="btn" data-act="wcheck">Medir em sequência</button>` : '<span class="small muted">Este contorno não passa por paredes desenhadas.</span>') : ''}
+      ${finKs.length ? accSec('fin', 'Acabamentos', finSet.length ? esc(finSet.map(k => roomFinVal(f, r, k)).join(' · ')) : 'Não informados',
+        `<div class="fin-sum">${finSummary(f, r)}</div><button class="btn" data-act="fin">Definir acabamentos</button>`) : ''}
+      ${accSec('ph', 'Fotos e observação', `<b id="accS-phn" style="display:inline;font-weight:400">${photosSum(r.photos.length)}</b>${r.obs ? ' · ' + esc(r.obs) : ''}`, `<div class="photos" id="rPhotos"></div>
+        <div class="row"><button class="btn sm grow" data-act="cam">Tirar foto</button><button class="btn sm grow" data-act="gal">Da galeria</button></div>
+        <textarea class="txt" id="rObs" data-input="obs" placeholder="Observação. Ex.: forro de gesso rebaixado na entrada">${esc(r.obs)}</textarea>`)}`,
+    foot: FOOT_OK('Concluir', pool ? 'Excluir piscina' : 'Excluir área'),
     on: {
       cat(el) { touch(); r.cat = el.dataset.v; if (r.cat === 'piscina' && r.prof == null) { r.prof = 1.4; r.rev = r.rev || ''; } const c = S.committed; save(); openRoomSheet(id, isNew); S.committed = c; },
-      name(el) { touch(); r.name = el.dataset.v; $('#rName').value = r.name; markChips('name', r.name); save(); render(); },
+      nbase(el) {
+        const v = el.dataset.v;
+        if (P.base === v) { P.base = ''; P.num = ''; P.qual = ''; } else { P.base = v; P.free = ''; P.qual = ''; P.num = nextRoomNum(F(), r, v); }
+        setName();
+      },
+      nnum(el) { if (!P.base && !P.free) return toast('Escolha o nome primeiro.'); P.num = P.num === el.dataset.v ? '' : el.dataset.v; if (!P.base) { P.base = P.free; P.free = ''; } setName(); },
+      nqual(el) { if (!P.base && !P.free) return toast('Escolha o nome primeiro.'); P.qual = P.qual === el.dataset.v ? '' : el.dataset.v; if (!P.base) { P.base = P.free; P.free = ''; } setName(); },
+      nkb() { const row = $('#rNameRow'); row.hidden = !row.hidden; if (!row.hidden) $('#rName').focus(); },
       rev(el) { touch(); r.rev = r.rev === el.dataset.v ? '' : el.dataset.v; $('#rRev').value = r.rev; markChips('rev', r.rev); save(); },
       revtxt(el) { touch(); r.rev = el.value; markChips('rev', r.rev); save(); },
-      obs(el) { touch(); r.obs = el.value; save(); },
+      obs(el) { touch(); r.obs = el.value; save(); const s = $('#accS-obs'); if (s) s.textContent = r.obs || 'Nenhuma'; },
       fin() { openFinSheet('room', id); },
       wsel(el) { openWallSheet(el.dataset.v); },
       wcheck() { startWallCheck(id); },
@@ -3012,10 +3313,25 @@ function openRoomSheet(id, isNew) {
       del() { touch(); const ff = F(); ff.rooms = ff.rooms.filter(x => x.id !== r.id); cleanup(ff); save(); closeSheet(); }
     }
   });
-  $('#rName').addEventListener('input', e => { touch(); r.name = e.target.value; markChips('name', r.name); save(); render(); });
+  $('#rName').addEventListener('input', e => {
+    touch(); r.name = e.target.value; Object.assign(P, parseRoomName(r)); save(); render();
+    sheetEl.querySelector('.sh-title').textContent = roomName(F(), r) || 'Sem nome';
+    sheetEl.querySelectorAll('#rNames .chip').forEach(b => b.classList.toggle('on', b.dataset.v === P.base));
+    sheetEl.querySelectorAll('#rCompl .chip').forEach(b => b.classList.toggle('on', b.dataset.v === P.num || b.dataset.v === P.qual));
+  });
   renderPhotos(r);
 }
 
+// estado da tela de acabamentos enquanto o app está aberto: aba, faixa escolhida e modo "Personalizar"
+const FIN_UI = { key: '', tab: 'piso', band: 0, custom: false };
+const FIN_H = [0.9, 1.1, 1.2, 1.5, 1.8, 2.1];
+const finShort = s => (s || '').split(/[\/(]/)[0].trim().split(' ').slice(0, 2).join(' ');
+// balões de material: os 6 primeiros à vista, o resto em "mais"; "outro" abre o campo de texto só quando pedido
+function matChips(bk, opts, cur, inputId) {
+  const extra = (o, j) => j >= 6 && o !== cur;
+  return `<div class="chips tight" data-g="${bk}">${opts.map((o, j) => `<button class="chip${o === cur ? ' on' : ''}${extra(o, j) ? ' xtra' : ''}" data-act="fin" data-k="${bk}" data-v="${esc(o)}"${extra(o, j) ? ' hidden' : ''}>${esc(o)}</button>`).join('')}${opts.length > 6 ? `<button class="chip more" data-act="fmore" data-g="${bk}">mais ▾</button>` : ''}<button class="chip kb" data-act="fkb" data-g="${bk}">${KB_IC}outro</button></div>
+    <div id="otro-${inputId}"${cur && !opts.includes(cur) ? '' : ' hidden'}><input class="txt" id="${inputId}" data-input="fintxt" data-k="${bk}" value="${esc(cur || '')}" placeholder="Outro: descreva" autocomplete="off"></div>`;
+}
 // kind: 'room' (ambiente ou área de piso), 'face' (uma parede vista de um ambiente: id = ambiente, wid = parede)
 // ou 'ext' (face externa de uma parede: id = parede), ou 'fach' (todas as paredes externas do pavimento)
 function openFinSheet(kind, id, isNew, wid) {
@@ -3024,8 +3340,10 @@ function openFinSheet(kind, id, isNew, wid) {
   const obj = fach ? f : room || wall, one = kind === 'face' || kind === 'ext';
   sel = one ? { type: 'wall', id: wall.id } : fach ? null : { type: 'room', id };
   const zone = kind === 'room' && obj.cat === 'piso', keys = one || fach ? ['parede'] : finKeys(obj);
+  const key = `${kind}:${id}:${wid || ''}`; if (FIN_UI.key !== key) { FIN_UI.key = key; FIN_UI.band = 0; FIN_UI.custom = false; }
+  const tab = keys.includes(FIN_UI.tab) ? FIN_UI.tab : keys[0];
   const opts = k => finOpts(obj, k);
-  const label = k => zone ? 'Acabamento do piso nesta área' : obj.cat === 'calcada' ? 'Tipo de calçamento' : obj.cat === 'permeavel' ? 'Cobertura do solo' : FIN_LBL[k];
+  const label = k => zone ? 'Acabamento do piso nesta área' : obj.cat === 'calcada' ? 'Tipo de calçamento' : obj.cat === 'permeavel' ? 'Cobertura do solo' : 'Material';
   const cur = () => obj.fin || {};
   // onde fica o acabamento de parede que este painel edita
   const getP = () => kind === 'room' ? cur().parede : kind === 'face' ? (room.finW || {})[wall.id] : fach ? f.finExt : wall.finExt;
@@ -3039,76 +3357,105 @@ function openFinSheet(kind, id, isNew, wid) {
   // outras faces da mesma parede (o ambiente do outro lado, ou o lado de fora)
   const faces = one ? wallRefList(f, wall).filter(x => kind !== 'face' || x.r !== room) : [];
   const extOk = one && kind !== 'ext' && wallRefList(f, wall).length < 2;
+  const bi = clamp(FIN_UI.band, 0, Math.max(0, bands.length - 1));
+  const custom = bands.length > 1 || FIN_UI.custom;
+  const loOf = i => i ? bands[i - 1].ate || 0 : 0;
   const fields = {};
   bands.forEach((b, i) => { if (i < bands.length - 1) fields['b' + i] = { value: fmt(b.ate), live: v => {
-    if (v > 0 && v < 30) { touch(); bands[i].ate = v; writeBands(); save(); render(); checkBands(); const el = $('#bandLo' + (i + 1)); if (el) el.textContent = `de ${fmt(v)} m até`; }
+    if (v > 0 && v < 30) { touch(); bands[i].ate = v; writeBands(); save(); render(); checkBands(); renderBar(); }
   } }; });
   const checkBands = () => {
     const el = $('#bandMsg'); if (!el) return;
     const bad = bands.some((b, i) => i && b.ate != null && bands[i - 1].ate != null && b.ate <= bands[i - 1].ate) || (pdRef && bands.some(b => b.ate != null && b.ate >= pdRef));
     el.textContent = bad ? `Confira as alturas: cada faixa deve terminar acima da anterior${pdRef ? ` e abaixo do teto (${fmt(pdRef)} m)` : ''}.` : '';
   };
-  const bandHTML = () => bands.map((b, i) => {
-    const lo = i ? bands[i - 1].ate : 0, top = i === bands.length - 1, bk = `parede.${i}`;
-    return `<div class="band"><div class="band-h"><b>${bands.length > 1 ? `Faixa ${i + 1}` : 'Altura toda'}</b>
-        ${bands.length > 1 ? `<span class="muted" id="bandLo${i}">de ${fmt(lo ?? 0)} m até</span>${top ? `<b>o teto${pdRef ? ` (${fmt(pdRef)} m)` : ''}</b>` : `<button class="num sm" data-field="b${i}"></button><span class="unit">m</span>`}
-          <span class="grow"></span><button class="x" data-act="bdel" data-b="${i}" aria-label="Tirar a faixa ${i + 1}"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>` : ''}</div>
-      ${chipsPick('fin', FIN.parede, b.v, `data-k="${bk}"`)}
-      <input class="txt" id="fin-parede-${i}" data-input="fintxt" data-k="${bk}" value="${esc(b.v)}" placeholder="Outro: descreva" autocomplete="off"></div>`;
+  // desenho da parede com as faixas empilhadas e a lista ao lado; tocar numa faixa escolhe qual editar
+  const barHTML = () => bands.map((b, i) => {
+    const top = b.ate == null ? (pdRef || Math.max(loOf(i) + 1, 2.8)) : b.ate;
+    return `<button data-act="bsel" data-b="${i}" class="${i === bi ? 'on' : ''}" style="flex:${Math.max(0.35, top - loOf(i)).toFixed(2)}">${esc(finShort(b.v) || '—')}<br>${b.ate == null ? 'até o teto' : 'até ' + fmt(b.ate)}</button>`;
   }).join('');
+  const listHTML = () => bands.map((b, i) => `<div class="bi${i === bi ? ' on' : ''}"><button data-act="bsel" data-b="${i}" style="flex:1;border:none;background:none;color:inherit;text-align:left;padding:0;font:inherit"><div>${i + 1} · ${esc(b.v || 'sem material')}<em>${loOf(i) ? fmt(loOf(i)) + ' m' : 'piso'} → ${b.ate == null ? 'teto' + (pdRef ? ` (${fmt(pdRef)} m)` : '') : fmt(b.ate) + ' m'}</em></div></button>${bands.length > 1 ? `<button class="x" data-act="bdel" data-b="${i}" aria-label="Tirar a faixa ${i + 1}">${TRASH}</button>` : ''}</div>`).reverse().join('');
+  const renderBar = () => { const a = $('#wallbar'), b = $('#blist'); if (a) a.innerHTML = barHTML(); if (b) b.innerHTML = listHTML(); };
+  const paredeHTML = () => {
+    const is150 = bands.length === 2 && bands[0].ate === 1.5 && !FIN_UI.custom;
+    const presets = `<div class="seg"><button data-act="pt" class="${!custom ? 'on' : ''}">Toda a altura</button><button data-act="p150" class="${is150 ? 'on' : ''}">Até 1,50 m</button><button data-act="ppers" class="${custom && !is150 ? 'on' : ''}">Personalizar</button></div>`;
+    if (!custom) return `${presets}<span class="lbl">Material</span>${matChips('parede.0', FIN.parede, bands[0].v, 'fin-parede-0')}`;
+    const lo = loOf(bi), hs = FIN_H.filter(h => h > lo + 0.05 && (!pdRef || h < pdRef - 0.05));
+    return `${presets}
+      <div class="elev"><div class="wallbar" id="wallbar">${barHTML()}</div>
+        <div class="blist"><div id="blist" class="blist">${listHTML()}</div><button class="btn sm" data-act="badd">+ Faixa acima</button></div></div>
+      ${bi < bands.length - 1 ? `<span class="lbl">Faixa ${bi + 1} vai até</span>
+        <div class="chips tight sm">${hs.map(h => `<button class="chip${Math.abs((bands[bi].ate || 0) - h) < 1e-6 ? ' on' : ''}" data-act="bate" data-v="${h}">${fmt(h)}</button>`).join('')}<button class="chip more" data-act="bnum">outra…</button></div>
+        <div id="bnumRow" hidden><div class="row"><button class="num sm" data-field="b${bi}"></button><span class="unit">m</span></div>${keypad()}</div>`
+        : `<span class="small muted">Faixa ${bi + 1} vai até o teto${pdRef ? ` (${fmt(pdRef)} m)` : ''}.</span>`}
+      <span class="lbl">Material da faixa ${bi + 1}</span>${matChips(`parede.${bi}`, FIN.parede, bands[bi].v, `fin-parede-${bi}`)}
+      <span class="small" id="bandMsg" style="color:var(--red)"></span>`;
+  };
   let sub, title;
-  if (kind === 'face') { title = `Acabamento · ${roomName(f, room)}, parede ${no || '?'}`; sub = `Parede de ${fmt(wallGeom(f, wall).L)} m. Vale só para esta face; as outras paredes de ${roomName(f, room)} seguem o acabamento do ambiente.`; }
-  else if (kind === 'ext') { title = 'Acabamento · face externa'; sub = `Parede de ${fmt(wallGeom(f, wall).L)} m${faces.length ? ` (${faces.map(x => roomName(f, x.r) + ' parede ' + x.n).join(', ')} do outro lado)` : ''}. ${wall.finExt != null ? 'Acabamento próprio desta parede.' : isExtWall(f, wall) && f.finExt != null ? 'Segue o das paredes externas; ao mudar, fica próprio desta parede.' : 'Fachada ou lado sem ambiente.'}`; }
-  else if (fach) { title = 'Acabamento · paredes externas'; sub = exts.length ? `${exts.length} parede${exts.length > 1 ? 's' : ''} externa${exts.length > 1 ? 's' : ''} encontrada${exts.length > 1 ? 's' : ''} (${fmt(exts.reduce((s, w) => s + wallGeom(f, w).L, 0))} m), em laranja no desenho. Vale para todas; toque numa parede para dar a ela outro acabamento.` : 'Nenhuma parede externa encontrada: contorne os ambientes primeiro (as externas são as que têm ambiente de um lado só).'; }
-  else { title = zone ? (isNew ? 'Nova área de piso' : 'Área de piso') : 'Acabamentos'; sub = zone ? `${fmt(roomInfo(f, obj).area)} m² · parte do piso com acabamento diferente` : `${roomName(f, obj)} · ${fmt(roomInfo(f, obj).area)} m²`; }
+  if (kind === 'face') { title = `Acabamento · ${roomName(f, room)}, parede ${no || '?'}`; sub = `Parede de ${fmt(wallGeom(f, wall).L)} m · só esta face`; }
+  else if (kind === 'ext') { title = 'Acabamento · face externa'; sub = `Parede de ${fmt(wallGeom(f, wall).L)} m${faces.length ? ` (${faces.map(x => roomName(f, x.r) + ' parede ' + x.n).join(', ')} do outro lado)` : ''}`; }
+  else if (fach) { title = 'Acabamento · paredes externas'; sub = exts.length ? `${exts.length} parede${exts.length > 1 ? 's' : ''} externa${exts.length > 1 ? 's' : ''} (${fmt(exts.reduce((s, w) => s + wallGeom(f, w).L, 0))} m), em laranja no desenho. Toque numa delas para dar outro acabamento.` : 'Nenhuma parede externa encontrada: contorne os ambientes primeiro.'; }
+  else { title = zone ? (isNew ? 'Nova área de piso' : 'Área de piso') : `Acabamentos · ${roomName(f, obj)}`; sub = zone ? `${fmt(roomInfo(f, obj).area)} m² · parte do piso com acabamento diferente` : `${fmt(roomInfo(f, obj).area)} m²`; }
   const reopen = () => { const c = S.committed; openFinSheet(kind, id, isNew, wid); S.committed = c; };
   const goFace = (k, a, b) => { const c = S.committed; openFinSheet(k, a, false, b); S.committed = c; };
   openSheet({
-    kind: 'fin', id, room: room && kind !== 'ext' ? room.id : null, title, sub, fields,
-    active: bands.length > 1 ? 'b0' : null,
-    body: keys.map(k => k === 'parede' ? `<div class="field"><span class="lbl">${kind === 'room' ? 'Parede (todas as paredes do ambiente)' : fach ? 'Revestimento das faces externas' : 'Revestimento desta face'} · de baixo para cima (piso = 0)</span>
-        ${bandHTML()}
-        <span class="small" id="bandMsg" style="color:var(--red)"></span>
-        ${bands.length > 1 ? keypad() : ''}
-        <div class="row"><button class="btn sm" data-act="badd">+ Faixa acima</button><span class="small muted grow">Ex.: cerâmica até 1,50 m e pintura até o teto.</span></div>
-        ${kind === 'room' && list.length ? `<span class="lbl" style="margin-top:6px">Parede com acabamento diferente</span>
-          <div class="chips">${list.map(s => `<button class="chip${ownFace(room, s.w) ? ' on' : ''}" data-act="face" data-v="${s.w.id}">Parede ${s.n}${ownFace(room, s.w) ? ' ✱' : ''}</button>`).join('')}</div>
-          <span class="small muted">Toque na parede (o número aparece no desenho) para dar a ela outro revestimento. As demais seguem o de cima.</span>` : ''}</div>`
-      : `<div class="field"><label class="lbl" for="fin-${k}">${label(k)}</label>
-        ${chipsPick('fin', opts(k), cur()[k], `data-k="${k}"`)}
-        <input class="txt" id="fin-${k}" data-input="fintxt" data-k="${k}" value="${esc(cur()[k] || '')}" placeholder="Outro: descreva" autocomplete="off"></div>`).join('') +
+    kind: 'fin', id, room: room && kind !== 'ext' ? room.id : null, title, sub, fields, active: null,
+    body: (kind === 'face' ? '<div class="row"><button class="chip" data-act="back">‹ Voltar ao ambiente</button></div>' : '') +
+      (keys.length > 1 ? `<div class="seg">${keys.map(k => `<button data-act="tab" data-v="${k}" class="${k === tab ? 'on' : ''}">${FIN_LBL[k]}</button>`).join('')}</div>` : '') +
+      (tab === 'parede' ? paredeHTML() : `<span class="lbl">${label(tab)}</span>${matChips(tab, opts(tab), cur()[tab], 'fin-' + tab)}`) +
+      (tab === 'parede' && kind === 'room' && list.length ? `<span class="lbl">Paredes com acabamento próprio</span>
+        <div class="ftiles">${list.map(s => `<button class="${ownFace(room, s.w) ? 'on' : ''}" data-act="face" data-v="${s.w.id}">${s.n}<em>${ownFace(room, s.w) ? esc(finShort(finText(room.finW[s.w.id]))) : 'igual'}</em></button>`).join('')}</div>` : '') +
       (one && (faces.length || extOk) ? `<div class="field"><span class="lbl">Outra face desta parede</span><div class="chips">${faces.map(x => `<button class="chip" data-act="other" data-v="${x.r.id}">${esc(roomName(f, x.r))}, parede ${x.n}</button>`).join('')}${extOk ? '<button class="chip" data-act="other" data-v="">Face externa</button>' : ''}</div></div>` : '') +
       (zone ? `<div class="field"><label class="lbl" for="zObs">Observação</label><input class="txt" id="zObs" data-input="zobs" value="${esc(obj.obs || '')}" placeholder="Ex.: piso trincado junto à porta" autocomplete="off"></div>` : '') +
-      (kind === 'ext' && wallRefList(f, wall).length === 1 ? `<label class="row small"><input type="checkbox" data-input="noext" ${wall.noExt ? 'checked' : ''}> Não é parede externa (encostada no vizinho ou na divisa): fica fora das paredes externas</label>` : '') +
-      `<div class="row">${kind === 'face' ? '<button class="btn" data-act="back">Voltar ao ambiente</button>' : ''}<button class="btn primary grow" data-close>Pronto</button>${zone ? '<button class="btn danger" data-act="del">Excluir área</button>' : ''}</div>` +
+      (kind === 'ext' && wallRefList(f, wall).length === 1 ? `<label class="row small"><input type="checkbox" data-input="noext" ${wall.noExt ? 'checked' : ''}> Não é parede externa (encostada no vizinho ou na divisa)</label>` : '') +
       // excluir o acabamento só desta parede: fica "sem acabamento" (não volta para o do ambiente) e sai do revestimento
       (one || (fach && getP() != null) ? `<div class="row">${one && finText(getP()) !== NOFIN ? '<button class="btn sm danger" data-act="none">Excluir acabamento desta parede</button>' : ''}
         ${getP() != null ? `<button class="btn sm" data-act="clr">${kind === 'face' ? 'Usar o do ambiente' : kind === 'ext' && isExtWall(f, wall) && f.finExt != null ? 'Usar o das paredes externas' : 'Limpar'}</button>` : ''}</div>` : ''),
+    foot: FOOT_OK('Confirmar', zone ? 'Excluir área' : ''),
     on: {
       fin(el) {
         touch(); obj.fin = obj.fin || {};
-        const [k, bi] = el.dataset.k.split('.');
-        if (bi != null) { const b = bands[+bi]; b.v = b.v === el.dataset.v ? '' : el.dataset.v; writeBands(); $('#fin-parede-' + bi).value = b.v; markChips('fin', b.v, el.dataset.k); }
-        else { const v = obj.fin[k] === el.dataset.v ? '' : el.dataset.v; obj.fin[k] = v; $('#fin-' + k).value = v; markChips('fin', v, k); }
+        const [k, b] = el.dataset.k.split('.');
+        if (b != null) { const bb = bands[+b]; bb.v = bb.v === el.dataset.v ? '' : el.dataset.v; writeBands(); const t = $('#fin-parede-' + b); if (t) t.value = bb.v; markChips('fin', bb.v, el.dataset.k); renderBar(); }
+        else { const v = obj.fin[k] === el.dataset.v ? '' : el.dataset.v; obj.fin[k] = v; const t = $('#fin-' + k); if (t) t.value = v; markChips('fin', v, k); }
         save(); render();
       },
       fintxt(el) {
         touch(); obj.fin = obj.fin || {};
-        const [k, bi] = el.dataset.k.split('.');
-        if (bi != null) { bands[+bi].v = el.value; writeBands(); } else obj.fin[k] = el.value;
+        const [k, b] = el.dataset.k.split('.');
+        if (b != null) { bands[+b].v = el.value; writeBands(); renderBar(); } else obj.fin[k] = el.value;
         markChips('fin', el.value, el.dataset.k); save(); render();
       },
+      fmore(el) {
+        const g = el.dataset.g, xs = sheetEl.querySelectorAll(`.chips[data-g="${g}"] .xtra`), show = xs.length && xs[0].hidden;
+        xs.forEach(x => { x.hidden = !show; }); el.textContent = show ? 'menos ▴' : 'mais ▾';
+      },
+      fkb(el) { const g = el.dataset.g, d = $('#otro-' + (g.includes('.') ? 'fin-parede-' + g.split('.')[1] : 'fin-' + g)); if (!d) return; d.hidden = !d.hidden; if (!d.hidden) d.querySelector('input').focus(); },
+      tab(el) { FIN_UI.tab = el.dataset.v; reopen(); },
+      pt() { if (bands.length > 1) { touch(); bands.splice(1); bands[0].ate = null; writeBands(); save(); render(); } FIN_UI.custom = false; FIN_UI.band = 0; reopen(); },
+      p150() {
+        if (pdRef && pdRef <= 1.6) { toast('O pé-direito é baixo demais para uma faixa até 1,50 m.'); return; }
+        // barrado típico: revestimento embaixo e pintura em cima; aproveita o que já estiver escolhido no lugar certo
+        const paint = v => /pintura|textura|massa|reboco|gesso/i.test(v || ''), all = bands.map(b => b.v).filter(Boolean);
+        touch(); const b0 = all.find(v => !paint(v)) || 'Azulejo/cerâmica', bl = all.slice().reverse().find(paint) || 'Pintura látex';
+        bands.length = 0; bands.push({ ate: 1.5, v: b0 }, { ate: null, v: bl }); writeBands(); save(); render();
+        FIN_UI.custom = false; FIN_UI.band = 0; reopen();
+      },
+      ppers() { FIN_UI.custom = true; reopen(); },
+      bsel(el) { FIN_UI.band = +el.dataset.b; reopen(); },
+      bate(el) { touch(); bands[bi].ate = +el.dataset.v; writeBands(); save(); render(); reopen(); },
+      bnum() { const r = $('#bnumRow'); r.hidden = !r.hidden; if (!r.hidden) { S.active = 'b' + bi; S.fresh = true; syncFields(); } },
       face(el) { goFace('face', room.id, el.dataset.v); },
       other(el) { if (el.dataset.v) goFace('face', el.dataset.v, wall.id); else goFace('ext', wall.id); },
       back() { goFace('room', room.id); },
       badd() {
         touch(); const last = bands[bands.length - 1], lo = bands.length > 1 ? bands[bands.length - 2].ate : 0;
         last.ate = Math.round(Math.min((lo || 0) + (bands.length === 1 ? 1.5 : 0.5), (pdRef || 3) - 0.1) * 100) / 100;
-        bands.push({ ate: null, v: '' }); writeBands(); save(); render(); reopen();
+        bands.push({ ate: null, v: '' }); writeBands(); save(); render(); FIN_UI.custom = true; FIN_UI.band = bands.length - 1; reopen();
       },
       bdel(el) {
         touch(); const i = +el.dataset.b; bands.splice(i, 1); bands[bands.length - 1].ate = null;
-        writeBands(); save(); render(); reopen();
+        writeBands(); save(); render(); FIN_UI.band = Math.min(FIN_UI.band, bands.length - 1); reopen();
       },
       zobs(el) { touch(); obj.obs = el.value; save(); },
       clr() { touch(); if (kind === 'face') delete room.finW[wall.id]; else if (kind === 'ext') delete wall.finExt; else if (fach) delete f.finExt; save(); if (kind === 'face') goFace('room', room.id); else if (kind === 'ext') reopen(); else closeSheet(); },
@@ -3139,27 +3486,34 @@ function openColSheet(id, isNew) {
   const rots = cl.sec === 'U' ? [0, 90, 180, 270] : circ ? [] : [0, 90];
   openSheet({
     kind: 'col', id, active: 'b', title: `${isNew ? 'Novo pilar' : 'Pilar'} ${colLabel(cl, i)}`, sub: `${SECS[cl.sec].n} · ${colDims(cl)} · ${cl.mat || '—'}`, fields,
+    tabs: [{ k: 'med', n: 'Medidas' }, { k: 'sec', n: 'Seção' }, { k: 'mat', n: 'Material' }],
     body: `
-      <div class="field"><span class="lbl">Seção</span>
-        <div class="chips">${Object.entries(SECS).map(([k, v]) => `<button class="chip${k === cl.sec ? ' on' : ''}" data-act="sec" data-v="${k}">${esc(v.n.replace('Pilar ', ''))}</button>`).join('')}</div></div>
-      <div class="row">
-        <div class="field"><span class="lbl">${circ ? 'Diâmetro' : sq ? 'Lado' : 'Largura b'}</span><div class="row"><button class="num sm" data-field="b"></button><span class="unit">cm</span></div></div>
-        ${fields.h ? `<div class="field"><span class="lbl">Altura h</span><div class="row"><button class="num sm" data-field="h"></button><span class="unit">cm</span></div></div>` : ''}
+      <div class="tabp" data-tabp="med">
+        <div class="row">
+          <div class="field"><span class="lbl">${circ ? 'Diâmetro' : sq ? 'Lado' : 'Largura b'}</span><div class="row"><button class="num sm" data-field="b"></button><span class="unit">cm</span></div></div>
+          ${fields.h ? `<div class="field"><span class="lbl">Altura h</span><div class="row"><button class="num sm" data-field="h"></button><span class="unit">cm</span></div></div>` : ''}
+        </div>
+        ${keypad()}
+        ${rots.length ? `<div class="field"><span class="lbl">Rotação</span><div class="chips">${rots.map(a => `<button class="chip${(cl.rot || 0) === a ? ' on' : ''}" data-act="rot" data-v="${a}">${a}°</button>`).join('')}</div></div>` : ''}
       </div>
-      ${keypad()}
-      ${rots.length ? `<div class="field"><span class="lbl">Rotação</span><div class="chips">${rots.map(a => `<button class="chip${(cl.rot || 0) === a ? ' on' : ''}" data-act="rot" data-v="${a}">${a}°</button>`).join('')}</div></div>` : ''}
-      <div class="field"><label class="lbl" for="cMat">Material</label>${chipsPick('mat', MATS, cl.mat)}
-        <input class="txt" id="cMat" data-input="mattxt" value="${esc(cl.mat || '')}" placeholder="Outro: descreva" autocomplete="off"></div>
-      <div class="field"><label class="lbl" for="cObs">Observação</label>
-        <input class="txt" id="cObs" data-input="cobs" value="${esc(cl.obs || '')}" placeholder="Ex.: armadura exposta na base" autocomplete="off"></div>
-      <span class="small muted">Arraste o pilar com a ferramenta Editar para mudar a posição. Ele encaixa na grade e nos cantos das paredes.</span>
-      <div class="row">${isNew ? '<button class="btn primary sm" data-close>Concluir</button>' : ''}<span class="grow"></span><button class="btn sm danger" data-act="del">Excluir pilar</button></div>`,
+      <div class="tabp" data-tabp="sec">
+        <div class="tgrid">${Object.entries(SECS).map(([k, v]) => `<button class="${k === cl.sec ? 'on' : ''}" data-act="sec" data-v="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${SEC_IC[k]}</svg>${esc(v.n.replace('Pilar ', ''))}</button>`).join('')}</div>
+      </div>
+      <div class="tabp" data-tabp="mat">
+        <div class="field"><span class="lbl">Material</span>${chipsPick('mat', MATS, cl.mat)}
+          <div class="row"><button class="chip kb" data-act="ckb">${KB_IC}outro / observação</button></div>
+          <div id="cTxt" ${cl.obs || (cl.mat && !MATS.includes(cl.mat)) ? '' : 'hidden'} class="field">
+            <input class="txt" id="cMat" data-input="mattxt" value="${esc(cl.mat || '')}" placeholder="Outro material: descreva" autocomplete="off">
+            <input class="txt" id="cObs" data-input="cobs" value="${esc(cl.obs || '')}" placeholder="Observação. Ex.: armadura exposta na base" autocomplete="off"></div></div>
+      </div>`,
+    foot: FOOT_OK('Concluir', 'Excluir pilar'),
     on: {
       sec(el) { touch(); const d = SECS[el.dataset.v]; cl.sec = el.dataset.v; cl.b = d.b; cl.h = d.h; cl.rot = d.rot; const c = S.committed; save(); openColSheet(id, isNew); S.committed = c; },
       rot(el) { touch(); cl.rot = +el.dataset.v; sheetEl.querySelectorAll('[data-act="rot"]').forEach(b => b.classList.toggle('on', b === el)); save(); render(); },
       mat(el) { touch(); cl.mat = el.dataset.v; $('#cMat').value = cl.mat; markChips('mat', cl.mat); save(); render(); },
       mattxt(el) { touch(); cl.mat = el.value; markChips('mat', cl.mat); save(); render(); },
       cobs(el) { touch(); cl.obs = el.value; save(); },
+      ckb() { const d = $('#cTxt'); d.hidden = !d.hidden; if (!d.hidden) $('#cMat').focus(); },
       del() { touch(); const ff = F(); ff.cols = ff.cols.filter(x => x.id !== cl.id); save(); closeSheet(); }
     }
   });
@@ -3204,20 +3558,27 @@ function openStairSheet(id, isNew) {
   const markAuto = () => { const b = sheetEl.querySelector('[data-act="auto"]'); if (b) b.classList.toggle('on', !s.n); };
   openSheet({
     kind: 'stair', id, active: 'w', title: `${isNew ? 'Nova escada' : 'Escada'} E${i + 1}`, sub: sub(), fields,
+    tabs: [{ k: 'med', n: 'Medidas' }, { k: 'degr', n: 'Degraus' }, { k: 'abert', n: 'Sentido' }],
     body: `
-      <div class="stats" id="stInfo">${info()}</div>
-      <div class="field"><span class="lbl">Largura</span>${chipsSet('w', [0.8, 0.9, 1.0, 1.2, 1.5])}
-        <div class="row"><button class="num sm" data-field="w"></button><span class="unit">m</span></div></div>
-      <div class="field"><span class="lbl">Altura a vencer (de piso a piso)</span>${chipsSet('h', [2.6, 2.75, 2.8, 2.9, 3.0, 3.2])}
-        <div class="row"><button class="num sm" data-field="h"></button><span class="unit">m</span></div></div>
-      <div class="field"><span class="lbl">Número de degraus (espelhos)</span>
-        <div class="row"><button class="num sm" data-field="n"></button><button class="chip${s.n ? '' : ' on'}" data-act="auto">Automático (espelho ≈ 17,5 cm)</button></div></div>
-      ${keypad()}
-      <div class="row"><button class="btn sm grow" data-act="flip">Inverter sentido (sobe ↔ desce)</button>${s.k === 'u' ? '<button class="btn sm grow" data-act="side">Retorno do outro lado</button>' : ''}</div>
-      <div class="field"><label class="lbl" for="stObs">Material / observação</label>
-        <input class="txt" id="stObs" data-input="obs" value="${esc(s.obs || '')}" placeholder="Ex.: concreto com granito, corrimão de um lado" autocomplete="off"></div>
-      <span class="small muted">Arraste a escada com a ferramenta Editar para mudar a posição. Ela sai no PNG, no PDF, no DXF (camada ESCADAS) e nos quantitativos.</span>
-      <div class="row">${isNew ? '<button class="btn primary sm" data-close>Concluir</button>' : ''}<span class="grow"></span><button class="btn sm danger" data-act="del">Excluir escada</button></div>`,
+      <div class="tabp" data-tabp="med">
+        <div class="fr">${IC_W}<div class="field"><span class="lbl">Largura · m</span>
+          <div class="row nowrap" style="align-items:flex-start;gap:6px"><button class="num sm" data-field="w" style="min-width:84px"></button><div class="grow sm-chips">${chipsSet('w', [0.8, 0.9, 1.0, 1.2, 1.5])}</div></div></div></div>
+        <div class="fr">${IC_H}<div class="field"><span class="lbl">Altura a vencer (piso a piso) · m</span>
+          <div class="row nowrap" style="align-items:flex-start;gap:6px"><button class="num sm" data-field="h" style="min-width:84px"></button><div class="grow sm-chips">${chipsSet('h', [2.6, 2.75, 2.8, 2.9, 3.0, 3.2])}</div></div></div></div>
+        ${keypad()}
+      </div>
+      <div class="tabp" data-tabp="degr">
+        <div class="stats" id="stInfo">${info()}</div>
+        <div class="field"><span class="lbl">Número de degraus (espelhos)</span>
+          <div class="row"><button class="num sm" data-field="n"></button><button class="chip${s.n ? '' : ' on'}" data-act="auto">Automático (≈ 17,5 cm)</button></div></div>
+        ${keypad()}
+      </div>
+      <div class="tabp" data-tabp="abert">
+        <div class="bigact"><button class="btn" data-act="flip"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${TAB_IC.abert}</svg>Inverter sentido (sobe ↔ desce)</button>${s.k === 'u' ? `<button class="btn" data-act="side"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${TAB_IC.pos}</svg>Retorno do outro lado</button>` : ''}</div>
+        <div class="field"><label class="lbl" for="stObs">Material / observação</label>
+          <input class="txt" id="stObs" data-input="obs" value="${esc(s.obs || '')}" placeholder="Ex.: concreto com granito, corrimão de um lado" autocomplete="off"></div>
+      </div>`,
+    foot: FOOT_OK('Concluir', 'Excluir escada'),
     on: {
       auto() { touch(); s.n = null; S.fields.n.value = fmt(stairCalc(F(), s).n, 0); syncFields(); save(); render(); up(); markAuto(); },
       flip() {
@@ -3728,8 +4089,8 @@ function openLotFaceSheet(i) {
     body: `
       ${geo ? `<div class="field"><span class="lbl">Medida real do lado</span>
         <div class="row"><button class="num" data-field="len"></button><span class="unit">m</span><span class="small muted grow" id="dlt">${deltaText(init - len())}</span></div>
-        <div class="row"><span class="small muted">Mover a ponta</span><div class="seg"><button data-act="end" data-v="a">A</button><button data-act="end" data-v="b" class="on">B</button></div>
-          <button class="btn sm primary" data-act="apply">Ajustar desenho</button><button class="btn sm" data-act="note">Só anotar</button></div></div>` : ''}
+        ${abBtns('b')}
+        <div class="row"><button class="btn sm primary" data-act="apply">Ajustar desenho</button><button class="btn sm" data-act="note">Só anotar</button></div></div>` : ''}
       <div class="field"><span class="lbl">Frente do terreno</span>
         <div class="seg"><button data-act="front" data-v="1" class="${L.front === i ? 'on' : ''}">É a frente (fachada)</button><button data-act="front" data-v="0" class="${L.front === i ? '' : 'on'}">Não</button></div></div>
       <div class="field"><span class="lbl">Muro neste lado</span>
@@ -3846,6 +4207,7 @@ async function addPhotos(files) {
 for (const inp of ['#camIn', '#galIn']) $(inp).addEventListener('change', e => { const fs = [...e.target.files]; e.target.value = ''; addPhotos(fs); });
 async function renderPhotos(r) {
   const el = $('#rPhotos'); if (!el) return;
+  const sm = $('#accS-phn'); if (sm) sm.textContent = r.photos.length ? `${r.photos.length} foto${r.photos.length > 1 ? 's' : ''}` : 'Nenhuma foto';
   el.innerHTML = r.photos.map((p, i) => `<button data-act="ph" data-id="${p.id}" aria-label="Foto ${i + 1}"><img alt=""><i>${i + 1}</i></button>`).join('');
   for (const b of el.querySelectorAll('button')) { const u = await photoURL(b.dataset.id); if (u) b.querySelector('img').src = u; }
 }
@@ -3942,9 +4304,11 @@ const PICKERS = {
 };
 function openPicker(t, btn) {
   const pk = $('#picker'), cfg = PICKERS[t], cur = cfg.noTool || tool === t ? cfg.cur() : null;
-  pk.innerHTML = `<div class="pk-title">${esc(cfg.title)}</div>` + cfg.opts().map(o => (o.grp ? `<div class="pk-grp">${esc(o.grp)}</div>` : '') +
-    `<button class="pk-opt${o.k === cur ? ' on' : ''}" data-k="${o.k}"${o.dis ? ' data-dis="1" style="opacity:.5"' : ''}>${o.ic || ''}<div><b>${esc(o.n)}</b>${o.s ? `<span>${esc(o.s)}</span>` : ''}</div></button>`).join('');
-  pk.dataset.t = t; pk.hidden = false; pk.style.left = '';
+  const all = cfg.opts();
+  pk.innerHTML = `<div class="pk-title">${esc(cfg.title)}<small>${all.length} opções</small></div>` + all.map(o => (o.grp ? `<div class="pk-grp">${esc(o.grp)}</div>` : '') +
+    `<button class="pk-opt${o.k === cur ? ' on' : ''}" data-k="${o.k}"${o.dis ? ' data-dis="1" style="opacity:.5"' : ''}>${o.ic || ''}<div><b>${esc(o.n)}</b>${o.s ? `<span>${esc(o.s)}</span>` : ''}</div></button>`).join('') +
+    '<div class="pk-more" id="pkMore" hidden></div>';
+  pk.dataset.t = t; pk.hidden = false; pk.style.left = ''; pk.scrollTop = 0;
   const sr = stage.getBoundingClientRect(), br = btn.getBoundingClientRect();
   if (btn.closest('#hbar')) {
     // lista da barra do hidrossanitário: sobe logo acima dela, alinhada ao botão
@@ -3952,7 +4316,15 @@ function openPicker(t, btn) {
     pk.style.left = clamp(br.left - sr.left, 10, Math.max(10, sr.width - pk.offsetWidth - 10)) + 'px';
   } else if (matchMedia('(max-width: 719px)').matches) { pk.style.top = ''; pk.style.bottom = '8px'; }
   else { pk.style.bottom = ''; pk.style.top = clamp(br.top - sr.top - 6, 8, Math.max(8, sr.height - pk.offsetHeight - 8)) + 'px'; }
+  pickerMore();
 }
+// aviso "▾ mais N" enquanto houver opções escondidas abaixo; some ao chegar ao fim da lista
+function pickerMore() {
+  const pk = $('#picker'), m = $('#pkMore'); if (!m || pk.hidden) return;
+  const bottom = pk.scrollTop + pk.clientHeight, n = [...pk.querySelectorAll('.pk-opt')].filter(b => b.offsetTop + b.offsetHeight - 6 > bottom).length;
+  m.hidden = !n; if (n) m.textContent = `▾ mais ${n} opç${n > 1 ? 'ões' : 'ão'} abaixo`;
+}
+$('#picker').addEventListener('scroll', pickerMore, { passive: true });
 function closePicker() { $('#picker').hidden = true; }
 $('#picker').addEventListener('click', e => {
   const b = e.target.closest('[data-k]'); if (!b) return;
@@ -3991,6 +4363,7 @@ $('#hbar').addEventListener('click', e => {
 
 function setTool(t) {
   if (tool === t) return;
+  if (t !== 'parede') qm = null;
   // saindo da ferramenta do terreno, o limite volta a ficar travado
   if (tool === 'lote' && t !== 'lote' && doc) lotLock(false);
   tool = t; chain = null; amb = null; pend = null; hchain = null; rchain = null; hover = null; sdraw = null; offOrig = null;
@@ -4006,7 +4379,7 @@ function hintHTML() {
     : '<b>Contorno pelas paredes:</b> toque nas paredes do ambiente, uma a uma, até fechar.';
   switch (tool) {
     case 'editar': return '<b>Toque numa parede</b> para medida, espessura e tipo. Toque em esquadrias, pilares e nomes para editar; arraste vértices, esquadrias e pilares.' + two;
-    case 'parede': return `<b>${esc(wtype({ type: wallType }).n)}.</b> ${curve ? 'Modo curva: toque no início, no fim e depois para o lado da curva.' : 'Toque nos pontos da grade (ou arraste de um ponto a outro).'} Toque no 1º ponto para fechar o ambiente.` + two;
+    case 'parede': return `<b>${esc(wtype({ type: wallType }).n)}.</b> ${curve ? 'Modo curva: toque no início, no fim e depois para o lado da curva.' : 'Toque nos pontos da grade (ou arraste de um ponto a outro).'} A medida real vai na barra de baixo.` + two;
     case 'esquadria': return `<b>${esc(OPK[opSel].n)}:</b> toque sobre a parede ou o muro do terreno${OPK[opSel].t === 'porta' && opSel !== 'vao' ? ', do lado para onde ela abre' : ''}.` + two;
     case 'ambiente': return `<b>${esc(CATS[regCat].n)}:</b> toque numa parede do ambiente para contornar pelas paredes, ou toque nos cantos e feche no 1º ponto.${curve ? ' Modo curva ligado.' : ''}` + two;
     case 'elementos': {
@@ -4039,9 +4412,40 @@ function hintHTML() {
     default: return two;
   }
 }
+/* ---------- barra de medida enquanto desenha paredes ---------- */
+let qm = null; // { w: id da parede recém-desenhada, moveEnd: 'a' | 'b', val: medida digitada, fresh }
+const qmWall = () => qm && tool === 'parede' ? F().walls.find(w => w.id === qm.w) || null : null;
+const cmText = d => `${d > 0 ? '+' : '−'}${fmt(Math.abs(d) * 100, 0)} cm`;
+function renderQm() {
+  const bar = $('#qmbar'), w = qmWall(), on = !!w && !S && !pend;
+  bar.hidden = !on; stage.classList.toggle('qm', on); document.body.classList.toggle('qmon', on); if (!on) return;
+  const L = wallGeom(F(), w).L, v = qm.val ? parseNum(qm.val) : NaN;
+  bar.innerHTML = `<div class="qm-v"><span>Último trecho</span><b>${qm.val || fmt(L)}</b><em>${qm.val ? `desenho ${fmt(L)} · ${cmText(v - L)}` : wallOk(F(), w) ? '✓ medida conferida' : 'digite a medida da trena'}</em>
+      <button class="qm-all" data-q="all">Medir todas em sequência</button></div>
+    <div class="qm-keys">${['7', '8', '9', '4', '5', '6', '1', '2', '3', '0', '00', 'back'].map(k => `<button data-qk="${k}" aria-label="${k === 'back' ? 'Apagar' : k}">${k === 'back' ? '⌫' : k}</button>`).join('')}</div>
+    <div class="qm-ab">${['a', 'b'].map(k => `<button data-q="end" data-v="${k}" class="${qm.moveEnd === k ? 'on' : ''}">Anda ${k.toUpperCase()}</button>`).join('')}</div>
+    <button class="qm-go" data-q="ok"${qm.val ? '' : ' disabled'}>✓ Ajustar<span>e seguir desenhando</span></button>`;
+}
+$('#qmbar').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !qm) return;
+  if (b.dataset.qk) { qm.val = keyInput(qm.val, b.dataset.qk, qm.fresh, false); qm.fresh = false; if (parseNum(qm.val) === 0) qm.val = ''; renderQm(); render(); return; }
+  const q = b.dataset.q;
+  if (q === 'end') { qm.moveEnd = b.dataset.v; renderQm(); render(); }
+  else if (q === 'all') { qm = null; chain = null; startWallCheck(null); }
+  else if (q === 'ok') {
+    const w = qmWall(), v = parseNum(qm.val); if (!w) return;
+    if (!(v >= 0.1 && v <= 200)) { toast('Informe uma medida entre 0,10 e 200 m.'); return; }
+    const f = F(), oa = pt(f.v[w.a]), ob = pt(f.v[w.b]);
+    commit(); stretchWall(w, v, qm.moveEnd); doc.example = false; save();
+    // a caneta continua da ponta ajustada: os pontos da corrente que estavam nas pontas antigas acompanham
+    if (chain) chain.pts.forEach((p, i) => { if (same(p, oa)) chain.pts[i] = pt(f.v[w.a]); else if (same(p, ob)) chain.pts[i] = pt(f.v[w.b]); });
+    qm.val = ''; qm.fresh = true; toast(`Trecho ajustado para ${fmt(v)} m.`); refresh();
+  }
+});
 function updateUI() {
   if (!doc) return;
   if (tool === 'cobertura' && !roofFloor()) { setTool('editar'); return; }
+  renderQm();
   document.querySelectorAll('.tool[data-tool]').forEach(b => { const on = b.dataset.tool === tool; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   document.querySelector('.tool[data-tool="cobertura"]').hidden = !roofFloor();
   const nb2 = $('#bNote'); nb2.classList.toggle('on', tool === 'nota'); nb2.setAttribute('aria-pressed', tool === 'nota');
@@ -4168,7 +4572,7 @@ function renderDrawer() {
         ${sum(['calcada', 'permeavel', 'piscina']) ? `<div><span>Áreas externas (calçamento, permeável, piscina)</span><span>${fmt(sum(['calcada', 'permeavel', 'piscina']))} m²</span></div>` : ''}
         <div><span>Paredes com medida real</span><span>${nM} de ${nW}</span></div>
         <div class="bar"><i style="width:${nW ? Math.round(nM / nW * 100) : 0}%"></i></div>
-        ${nW ? `<button class="btn sm primary" data-dcheck style="align-self:flex-start">${nM < nW ? 'Conferir paredes, uma a uma' : 'Rever as paredes conferidas'}</button>` : ''}
+        ${nW ? `<button class="btn sm primary" data-dcheck style="align-self:flex-start">${nM < nW ? 'Medir paredes em sequência' : 'Rever as paredes medidas'}</button>` : ''}
         <div><span>Portas · janelas · pilares</span><span>${f.ops.filter(o => o.type === 'porta').length} · ${f.ops.filter(o => o.type === 'janela').length} · ${f.cols.length}</span></div>
         <div><span>Fotos</span><span>${nPh}</span></div>
         ${hidSum('esgoto')}${hidSum('dren')}
@@ -4343,7 +4747,7 @@ function showHelp() {
       <li><b>Pavimentos:</b> na coluna do canto esquerdo, cada um com o ícone do tipo. Toque no + para criar; toque no pavimento aberto para mudar nome, tipo e referência.</li>
       <li><b>Desenho pronto:</b> na lista de croquis, Importar desenho (ou na engrenagem do desenho). DXF: as linhas vêm editáveis (excluir ou transformar em parede) e os textos viram notas. PDF e imagem: ficam de fundo em escala; marque uma medida conhecida para calibrar e desenhe por cima. O JSON exportado pelo app volta completo.</li>
       <li><b>Quantitativos:</b> botão da planilha na barra de cima (no celular, na engrenagem). Pisos, revestimento de paredes por faixa, tetos, rodapé, paredes por tipo, esquadrias, pilares, piscina e instalações, descontando portas e janelas. A planilha CSV abre no Excel com colunas de preço unitário e total.</li>
-      <li><b>Conferir paredes:</b> em Ambientes → Conferir paredes, uma a uma: a parede fica destacada; toque em ✓ Confere ou digite a medida real. Cada ambiente numera as paredes dele (Parede 1, 2…; o número aparece no desenho) e as conferidas ficam com ✓ verde.</li>
+      <li><b>Medir paredes:</b> enquanto desenha, digite a medida da trena na barra de baixo e toque em ✓ Ajustar (a caneta continua da ponta ajustada). Para um grupo já desenhado: Ambientes → Medir paredes em sequência (ou no cartão do ambiente): as paredes ficam numeradas no desenho; toque em ✓ Confere ou digite a medida real e siga para a próxima. Na hora de ajustar, escolha a ponta que anda (A ou B) nos botões ou tocando nela no desenho; o tracejado mostra o resultado antes. Cada ambiente numera as paredes dele (Parede 1, 2…; o número aparece no desenho) e as conferidas ficam com ✓ verde.</li>
       <li><b>Acabamento de uma parede só:</b> em Acabamentos do ambiente, toque na parede (Parede 1, 2…); vale só para aquela face. Com a ferramenta Acabamentos → De uma parede, o lado tocado define a face. Para tirar o acabamento só dela, toque em Excluir acabamento desta parede; Usar o do ambiente volta ao padrão.</li>
       <li><b>Paredes externas:</b> Acabamentos → Paredes externas. O app marca em laranja as faces de fora (parede com ambiente de um lado só) e um acabamento vale para todas. Toque numa parede para dar outro acabamento ou desmarcar a de divisa.</li>
       <li><b>Portões:</b> em Esquadrias → Portões: de elevação (garagem), de pedestres e os dois juntos. Código PT1, PT2…</li>
@@ -6095,7 +6499,7 @@ document.fonts && document.fonts.ready.then(render);
 <script>
 // Instala o app no aparelho para abrir em tela cheia e funcionar sem internet.
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-// Pede ao Android para nÃ£o apagar os desenhos quando faltar espaÃ§o.
+// Pede ao Android para não apagar os desenhos quando faltar espaço.
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 </script>
 </body>
